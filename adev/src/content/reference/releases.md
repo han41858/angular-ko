@@ -256,7 +256,7 @@ IMPORTANT: Angular versions v2 to v19 are no longer supported.
 | ^21.0.0 | LTS       | 2025-11-19  | 2026-06-03     | 2027-06    |
 | ^20.0.0 | LTS       | 2025-05-28  | 2025-11-19     | 2026-11-28 |
 
-IMPORTANT: Angular v2부터 v19까지는 더 이상 지원하지 않습니다.
+중요: Angular v2부터 v19까지는 더 이상 지원하지 않습니다.
 
 <!--
 ### LTS fixes

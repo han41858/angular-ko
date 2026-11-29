@@ -9,7 +9,12 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 let invalid = false;
-const proseKeys = new Set(['description', 'shortDescription', 'longDescription']);
+const proseKeys = new Set([
+  'description',
+  'shortDescription',
+  'longDescription',
+  'returnDescription',
+]);
 
 function collect(value, fields, location = '', inTag = false, includeDeprecated = false) {
   if (Array.isArray(value)) {

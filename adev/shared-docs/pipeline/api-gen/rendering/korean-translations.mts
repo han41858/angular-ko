@@ -22,6 +22,7 @@ export function translateDocumentation<T>(data: T, catalog: TranslationCatalog):
       Object.entries(value).map(([key, child]) => {
         const isProse =
           key === 'description' ||
+          key === 'returnDescription' ||
           key === 'shortDescription' ||
           key === 'deprecated' ||
           key === 'longDescription' ||
@@ -48,6 +49,12 @@ export function getTranslationDomain(sourcePath: string, moduleName?: string): s
     return 'router';
   }
   if (
+    moduleName === '@angular/common' &&
+    /(?:^|\/)adev\/src\/content\/api\/common_docs_api\.json$/.test(normalizedPath)
+  ) {
+    return 'common';
+  }
+  if (
     moduleName === '@angular/forms/signals' &&
     /(?:^|\/)adev\/src\/content\/api\/forms_signals_docs_api\.json$/.test(normalizedPath)
   ) {
@@ -65,6 +72,27 @@ export function translateSignalFormsRequired<T extends {entries: readonly {name:
     ...source,
     entries: source.entries.map((entry) =>
       entry.name === 'required' ? translateDocumentation(entry, catalog) : entry,
+    ),
+  };
+}
+
+const commonFormattingEntries = new Set([
+  'DecimalPipe',
+  'CurrencyPipe',
+  'PercentPipe',
+  'DatePipe',
+  'formatNumber',
+]);
+
+/** Localize the audited formatting entries without changing other Common API pages. */
+export function translateCommonFormatting<T extends {entries: readonly {name: string}[]}>(
+  source: T,
+  catalog: TranslationCatalog,
+): T {
+  return {
+    ...source,
+    entries: source.entries.map((entry) =>
+      commonFormattingEntries.has(entry.name) ? translateDocumentation(entry, catalog) : entry,
     ),
   };
 }

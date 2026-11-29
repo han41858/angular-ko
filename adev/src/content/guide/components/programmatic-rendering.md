@@ -876,7 +876,7 @@ export class PopupService {
       ],
     });
 
-    // 변화 감지 싸이클에 컴포넌트 뷰를 연결합니다.
+    // 변경 감지 주기에 컴포넌트 뷰를 연결합니다.
     this.appRef.attachView(ref.hostView);
     // 일반적인 Angular 뷰 계층 밖의 DOM에 호스트 엘리먼트를 넣습니다.
     // 그러면 팝업이 화면에 표시되는데, 오버레이나 모달을 구현할 때 일반적으로 사용하는 방식입니다.
@@ -906,7 +906,7 @@ NOTE: The `onError` callback only catches errors that occur during the rendering
 
 ## 렌더링 오류 처리하기 {#handling-rendering-errors}
 
-IMPORTANT: `onError` 옵션과 이 옵션의 `ErrorDetails` 매개변수는 [개발자 미리보기](reference/releases#developer-preview) 단계입니다.
+중요: `onError` 옵션과 이 옵션의 `ErrorDetails` 매개변수는 [개발자 미리보기](reference/releases#developer-preview) 단계입니다.
 
 `ViewContainerRef.createComponent`나 독립형 `createComponent` 함수로 컴포넌트를 동적으로 생성할 때, 옵션 객체에 `onError` 콜백을 지정하면 렌더링이나 변경 감지 단계에서 발생하는 오류를 처리할 수 있습니다. 템플릿의 `@error` 블록과 같은 기능을 프로그래밍 방식으로 사용하는 것입니다.
 

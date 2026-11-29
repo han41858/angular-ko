@@ -68,7 +68,7 @@ NOTE: Look for alerts like this one, which call out steps that may only be for y
 
 Angular 개발 도구를 로컬에 설치하거나 이 사이트에 내장된 에디터로 실습할 수 있습니다. 로컬 Angular 개발은 Windows, macOS, Linux에서 모두 가능합니다.
 
-NOTE: 이 안내처럼 로컬 에디터에서만 필요한 단계를 알려주는 알림을 확인하세요.
+참고: 이 안내처럼 로컬 에디터에서만 필요한 단계를 알려주는 알림을 확인하세요.
 
 <!--
 ## Conceptual preview of your first Angular app
@@ -102,7 +102,7 @@ Perform these steps in a command-line tool on the computer you want to use for t
 
 ## 로컬 개발 환경
 
-NOTE: 이 단계는 로컬 환경에서만 필요합니다!
+참고: 이 단계는 로컬 환경에서만 필요합니다!
 
 튜토리얼을 진행할 컴퓨터의 명령줄 도구에서 다음 단계를 수행하세요.
 

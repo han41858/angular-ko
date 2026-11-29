@@ -121,7 +121,7 @@ NOTE: The [Autocomplete](guide/aria/autocomplete), [Select](guide/aria/select), 
 - 단일 선택 드롭다운이 필요한 경우: 완전한 드롭다운 구현은 [선택 패턴](guide/aria/select)을 참고하세요.
 - 다중 선택 드롭다운이 필요한 경우: 선택 결과를 간결하게 표시하는 다중 선택은 [다중 선택 패턴](guide/aria/multiselect)을 참고하세요.
 
-NOTE: [자동 완성](guide/aria/autocomplete), [선택](guide/aria/select), [다중 선택](guide/aria/multiselect) 가이드는 특정 사용 사례에 맞춰 이 디렉티브를 [리스트박스](guide/aria/listbox)와 결합하는 패턴을 소개합니다.
+참고: [자동 완성](guide/aria/autocomplete), [선택](guide/aria/select), [다중 선택](guide/aria/multiselect) 가이드는 특정 사용 사례에 맞춰 이 디렉티브를 [리스트박스](guide/aria/listbox)와 결합하는 패턴을 소개합니다.
 
 <!--
 ## Features

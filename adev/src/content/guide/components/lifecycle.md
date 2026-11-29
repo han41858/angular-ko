@@ -661,7 +661,7 @@ Angular 라이프사이클 훅은 다음 순서대로 실행됩니다.
 ```mermaid
 graph TD;
 id[constructor]-->CHANGE;
-subgraph CHANGE [변화 감지]
+subgraph CHANGE [변경 감지]
 direction TB
 ngOnChanges-->ngOnInit;
 ngOnInit-->ngDoCheck;
@@ -683,7 +683,7 @@ CHANGE--렌더링-->afterNextRender-->afterEveryRender
 
 ```mermaid
 graph TD;
-subgraph CHANGE [변화 감지]
+subgraph CHANGE [변경 감지]
 direction TB
 ngOnChanges-->ngDoCheck
 ngDoCheck-->ngAfterContentChecked;

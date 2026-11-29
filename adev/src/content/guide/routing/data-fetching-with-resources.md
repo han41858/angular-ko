@@ -10,7 +10,7 @@ The Angular Router integrates with Angular signals through the `resources` route
 
 # 리소스로 데이터 가져오기
 
-IMPORTANT: 라우팅 규칙의 리소스는 [개발자 미리보기](reference/releases#developer-preview) 단계입니다.
+중요: 라우팅 규칙의 리소스는 [개발자 미리보기](reference/releases#developer-preview) 단계입니다.
 
 Angular 라우터는 라우팅 규칙의 `resources` 설정을 통해 Angular 시그널과 통합됩니다. `Resource` API로 데이터를 반응형으로 가져올 수 있습니다.
 
@@ -226,7 +226,7 @@ const routes: Routes = [
 ];
 ```
 
-NOTE: `rxResource`는 `loader` 대신 `stream` 프로퍼티로 옵저버블을 반환하는 함수를 받습니다.
+참고: `rxResource`는 `loader` 대신 `stream` 프로퍼티로 옵저버블을 반환하는 함수를 받습니다.
 
 리소스를 설정하기 전에 비동기 초기화나 동적 import가 필요하다면 `resources` 함수를 `async`로 선언하고 `Promise`를 반환할 수도 있습니다:
 
@@ -628,7 +628,7 @@ export class Reports {
 }
 ```
 
-NOTE: 블로킹 리소스에서 오류가 발생하면 라우터는 내비게이션을 취소하고 `NavigationError` 이벤트를 발생시킵니다. `nonBlocking()`으로 감싼 리소스는 내비게이션을 완료하고 `error()` 시그널로 실패를 알립니다.
+참고: 블로킹 리소스에서 오류가 발생하면 라우터는 내비게이션을 취소하고 `NavigationError` 이벤트를 발생시킵니다. `nonBlocking()`으로 감싼 리소스는 내비게이션을 완료하고 `error()` 시그널로 실패를 알립니다.
 
 <!--
 ### Redirecting from a resource

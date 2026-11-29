@@ -22,7 +22,7 @@ REST API로 폼 데이터를 주고받는 방법은 이번 실습에서 다루�
 
 <docs-video src="https://www.youtube.com/embed/kWbk-dOJaNQ?si=FYMXGdUiT-qh321h"/>
 
-IMPORTANT: 이 실습은 로컬 환경에서 진행하는 것을 권장합니다.
+중요: 이 실습은 로컬 환경에서 진행하는 것을 권장합니다.
 
 <!--
 ## What you'll learn

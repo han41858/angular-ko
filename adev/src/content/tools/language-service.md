@@ -162,7 +162,7 @@ NOTE: The Angular team maintains and distributes the Visual Studio Code extensio
 
 Angular 언어 지원 서비스는 현재 [Visual Studio Code](https://code.visualstudio.com), [WebStorm](https://www.jetbrains.com/webstorm), [Sublime Text](https://www.sublimetext.com), [Zed](https://zed.dev), [Neovim](https://neovim.io), [Eclipse IDE](https://www.eclipse.org/eclipseide)의 확장 기능으로 제공됩니다.
 
-NOTE: Angular 팀은 Visual Studio Code 확장 기능을 유지보수하고 배포하며, Visual Studio Code와 Cursor, Antigravity 같은 VS Code 기반 편집기를 지원합니다. 다른 편집기의 통합 기능은 해당 편집기 공급업체나 커뮤니티가 유지보수합니다. 해당 통합 기능에만 발생하는 문제는 각 유지보수 담당자에게 보고하세요.
+참고: Angular 팀은 Visual Studio Code 확장 기능을 유지보수하고 배포하며, Visual Studio Code와 Cursor, Antigravity 같은 VS Code 기반 편집기를 지원합니다. 다른 편집기의 통합 기능은 해당 편집기 공급업체나 커뮤니티가 유지보수합니다. 해당 통합 기능에만 발생하는 문제는 각 유지보수 담당자에게 보고하세요.
 
 <!--
 ### Visual Studio Code

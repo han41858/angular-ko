@@ -200,7 +200,7 @@ NOTE: non-null assertions won't be added to parameters that are already typed to
 because the code that depends on them likely already accounts for their nullability.
 -->
 
-NOTE: 이미 null을 허용하는 타입의 매개변수에는 null이 아님을 명시하는 연산자를 추가하지 않습니다. 해당 매개변수를 사용하는 코드에서 이미 null 가능성을 고려했을 가능성이 높기 때문입니다.
+참고: 이미 null을 허용하는 타입의 매개변수에는 null이 아님을 명시하는 연산자를 추가하지 않습니다. 해당 매개변수를 사용하는 코드에서 이미 null 가능성을 고려했을 가능성이 높기 때문입니다.
 
 <!--
 #### Before

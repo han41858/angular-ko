@@ -18,7 +18,7 @@ IMPORTANT: We recommend using your local environment for this step of the tutori
 
 <docs-video src="https://www.youtube.com/embed/5K10oYJ5Y-E?si=TiuNKx_teR9baO7k"/>
 
-IMPORTANT: 이 실습은 로컬 환경에서 진행하는 것을 권장합니다.
+중요: 이 실습은 로컬 환경에서 진행하는 것을 권장합니다.
 
 <!--
 ## What you'll learn
@@ -427,7 +427,7 @@ If you would like to learn more, please consider completing some of Angular's ot
 
 </docs-workflow>
 
-NOTE: 이 실습에서는 브라우저의 `fetch` API를 사용합니다. 인터셉터가 필요하다면 [HTTP 클라이언트 문서](/guide/http)를 참고하세요.
+참고: 이 실습에서는 브라우저의 `fetch` API를 사용합니다. 인터셉터가 필요하다면 [HTTP 클라이언트 문서](/guide/http)를 참고하세요.
 
 SUMMARY: 이번 실습에서는 앱이 로컬 웹 서버(`json-server`)를 사용하고 비동기 서비스 메서드로 데이터를 가져오도록 수정했습니다.
 

@@ -1163,7 +1163,7 @@ const serverConfig: ApplicationConfig = {
 
 `maxResponseBodySize`는 바이트 단위이며, fetch 백엔드를 사용하는 서버 측 `HttpClient` 요청에 전역으로 적용됩니다.
 
-IMPORTANT: 애플리케이션에서 허용하는 범위 안에서 제한을 최대한 작게 유지하세요. 제한을 높이면 서버 측 요청이 더 큰 응답 본문을 버퍼에 저장할 수 있어 메모리 사용량과 서비스 거부 공격 위험이 커질 수 있습니다. 큰 파일 다운로드는 서버 렌더링 밖에서 처리하는 편이 좋습니다.
+중요: 애플리케이션에서 허용하는 범위 안에서 제한을 최대한 작게 유지하세요. 제한을 높이면 서버 측 요청이 더 큰 응답 본문을 버퍼에 저장할 수 있어 메모리 사용량과 서비스 거부 공격 위험이 커질 수 있습니다. 큰 파일 다운로드는 서버 렌더링 밖에서 처리하는 편이 좋습니다.
 
 CRITICAL: SSR 중 Fetch 구현은 [Fetch 표준](https://fetch.spec.whatwg.org/#concept-main-fetch)에 따라 응답을 반환하기 전에 응답 본문 전체를 읽어 `integrity`를 검증합니다. Angular는 Fetch가 응답을 반환한 뒤에만 [`maxResponseBodySize`](/guide/ssr#configuring-the-response-body-size-limit)를 적용하므로, 이 제한으로 무결성 검증 중 버퍼에 저장되는 데이터까지 제한할 수는 없습니다.
 

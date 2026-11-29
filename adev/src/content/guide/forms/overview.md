@@ -477,19 +477,19 @@ flowchart TB
     C(Component)
     P(NgModel로 바인딩된 프로퍼티)
     C-->|프로퍼티 값을 변경합니다|P
-    P-->|변화 감지 싸이클을 시작합니다|CD1
+    P-->|변경 감지 주기을 시작합니다|CD1
 
 
-    subgraph CD1 [첫번째 변화 감지 싸이클]
+    subgraph CD1 [첫번째 변경 감지 주기]
         direction TB
         M(NgModel)
         FC(FormControl)
 
         M-->|비동기로 FormControl 값을 변경합니다|FC
     end
-    CD1-->|두번째 변화 감지 싸이클을 비동기로 시작합니다|CD2
+    CD1-->|두번째 변경 감지 주기을 비동기로 시작합니다|CD2
 
-    subgraph CD2 [두번째 변화 감지 싸이클]
+    subgraph CD2 [두번째 변경 감지 주기]
         direction TB
         FC2(FormControl)
         O(Observers)
