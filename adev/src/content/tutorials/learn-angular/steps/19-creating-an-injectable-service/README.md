@@ -71,7 +71,7 @@ class UserService {
 `@Service` 데코레이터는 클래스를 서비스로 표시하고 애플리케이션 어디서든 `UserService`에 접근할 수 있음을 의존성 주입 시스템에 알립니다.
 기본적으로 Angular가 애플리케이션 전체에 서비스를 제공하므로 추가 설정을 작성할 필요가 없습니다.
 
-NOTE: 기본적으로 `@Service`는 루트 인젝터에서 클래스를 제공합니다. 특정 라우팅 규칙이나 컴포넌트 범위로 제한하는 등 직접 제공하려면 `autoProvided: false`를 설정하세요. 자세한 내용은 [서비스 생성과 사용 가이드](guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator)를 참고하세요.
+참고: 기본적으로 `@Service`는 루트 인젝터에서 클래스를 제공합니다. 특정 라우팅 규칙이나 컴포넌트 범위로 제한하는 등 직접 제공하려면 `autoProvided: false`를 설정하세요. 자세한 내용은 [서비스 생성과 사용 가이드](guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator)를 참고하세요.
 
 좋습니다. 이렇게 해봅시다:
 

@@ -220,7 +220,7 @@ Ivy 이전의 메시지 추출 도구는 추출한 메시지 ID에 여러 가지
 새 메시지 형식은 공백 변경에 더 견고하며, 모든 번역 파일 형식에서 동일하고, `$localize` 호출로 직접 생성할 수 있습니다.
 따라서 애플리케이션 코드의 `$localize` 메시지에 컴포넌트 템플릿의 동일한 `i18n` 메시지와 같은 ID를 사용할 수 있습니다.
 
-IMPORTANT: 이 옵션은 `@angular-devkit/build-angular:browser` 빌더에서만 지원합니다.
+중요: 이 옵션은 `@angular-devkit/build-angular:browser` 빌더에서만 지원합니다.
 `@angular/build:application` 빌더(esbuild)를 사용할 때는 이 옵션이 적용되지 않으며, 이 설정과 관계없이 항상 새로운 십진수 메시지 ID 형식을 사용합니다.
 
 <!--

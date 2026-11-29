@@ -127,7 +127,7 @@ Next, update the template to include a button with the label "Show all comments"
 NOTE: for more information on [template variables check the documentation](/guide/templates/variables#declaring-a-template-reference-variable).
 -->
 
-NOTE: 자세한 내용은 [템플릿 변수 문서](/guide/templates/variables#declaring-a-template-reference-variable)를 확인하세요.
+참고: 자세한 내용은 [템플릿 변수 문서](/guide/templates/variables#declaring-a-template-reference-variable)를 확인하세요.
 
 </docs-step>
 

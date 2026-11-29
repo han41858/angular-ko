@@ -553,22 +553,24 @@ Even though projected content is _rendered_ inside the receiving component, it i
 **Dependency injection:** Projected content gets its dependencies from the parent's injector, not from the receiving component's `viewProviders`. See [Providers and viewProviders](guide/di/hierarchical-dependency-injection) for details.
 -->
 
-어떤 컴포넌트가 컨텐츠를 받아서 프로젝션 안에 _렌더링하더라도_, 프로젝션된 컨텐츠는 여전히 이 컨텐츠를 정의한 컴포넌트가 주인입니다.
-Angular는 부모 뷰를 계속 추적하는데, 이때 알아야 할 부수 효과가 몇 가지 있습니다.
+프로젝션된 콘텐츠는 이를 받는 컴포넌트 안에 _렌더링되지만_, 콘텐츠를 선언한 컴포넌트가 계속 소유합니다.
+Angular는 이 콘텐츠를 부모 뷰의 일부로 추적합니다.
+이에 따라 변경 감지와 의존성 주입이 다음과 같이 동작합니다.
 
-**변경 감지:** 프로젝션된 컨텐츠는 _부모_ 컴포넌트의 변경 감지가 동작할 때 함께 검사됩니다.
-그래서 컨텐츠를 받는 컴포넌트가 `OnPush`를 사용하면 Angular는 이 컴포넌트의 템플릿은 변경 감지를 건너뛰지만, 프로젝션된 컨텐츠는 부모 컴포넌트에 속하기 때문에 검사가 진행됩니다.
+**변경 감지:** 프로젝션된 콘텐츠는 _부모_ 컴포넌트의 변경 감지가 실행될 때 검사됩니다.
+콘텐츠를 받는 컴포넌트가 `OnPush`를 사용하면 Angular는 그 컴포넌트 자체의 템플릿 검사를 건너뛸 수 있습니다.
+하지만 프로젝션된 콘텐츠는 부모 뷰에 속하므로 부모의 변경 감지 때 검사합니다.
 
 ```angular-html
-<!-- 부모 템플릿 (기본 변화 감지) -->
+<!-- 부모 템플릿 (기본 변경 감지) -->
 <onpush-wrapper>
-  <!-- 모든 부모 싸이클마다 확인합니다. OnPush는 적용되지 않습니다. -->
+  <!-- 받는 쪽이 OnPush여도 부모의 변경 감지가 실행될 때마다 검사합니다. -->
   <expensive-component />
 </onpush-wrapper>
 ```
 
-**의존성 주입:** 프로젝션된 컨텐츠는 부모 인젝터로 의존성 객체를 받습니다.
-컨텐츠를 받는 컴포넌트의 `viewProviders`를 참조하지 않습니다.
+**의존성 주입:** 프로젝션된 콘텐츠는 부모 인젝터에서 의존성을 가져옵니다.
+콘텐츠를 받는 컴포넌트의 `viewProviders`에서는 가져오지 않습니다.
 자세한 내용은 [프로바이더와 viewProviders](guide/di/hierarchical-dependency-injection)를 참고하세요.
 
 <!--

@@ -5,13 +5,14 @@ CLI·Aria·CDK 원본 JSON은 `adev/scripts/update-cross-repo-docs`로 갱신되
 원본은 `adev/src/content/{cli,aria,cdk}`에 그대로 보존됩니다.
 
 `render_api_to_html`은 사전을 Bazel action 입력으로 명시하고 렌더러에 전달합니다.
-렌더러는 해당 디렉터리의 `description`, `shortDescription`, `longDescription`, `jsdocTags`의 `comment`만 변환합니다.
+렌더러는 번역 사전에 일치하는 설명·반환값 설명·사용 중단 안내 및 JSDoc 설명만 변환합니다.
 API 이름·타입·명령·옵션·기본값·경로·소스 정보와 `rawComment`는 수정하지 않습니다.
 `since`와 `breaking-change` 버전 메타데이터도 보존합니다.
 프레임워크 API 중 `packages/router/index.ts`에서 추출한 기본 `@angular/router` 컬렉션에는 `router.ko.json`을 적용합니다.
+`common.ko.json`은 기본 `@angular/common` 컬렉션에서 `DecimalPipe`, `CurrencyPipe`, `PercentPipe`, `DatePipe`, `formatNumber`의 설명에만 적용합니다.
 `forms-signals.ko.json`은 `@angular/forms/signals`에서 추출한 `required()`의 본문에만 적용합니다.
 추출 JSON과 TypeScript의 JSDoc 원본은 수정하지 않습니다.
-`@angular/router/testing`과 `@angular/router/upgrade` 및 다른 프레임워크 API는 이 사전의 대상이 아닙니다.
+나머지 Common API와 `@angular/router/testing`, `@angular/router/upgrade` 등 사전이 없는 프레임워크 API는 원문을 표시합니다.
 
 ## 원문 갱신 후 확인
 

@@ -419,7 +419,7 @@ if there is an updated binding that would not have refreshed by the zoneless cha
 detection.
 -->
 
-IMPORTANT: `provideCheckNoChangesConfig`는 [개발자 미리보기](reference/releases#developer-preview) 단계입니다.
+중요: `provideCheckNoChangesConfig`는 [개발자 미리보기](reference/releases#developer-preview) 단계입니다.
 
 Angular는 애플리케이션이 Zoneless와 호환되는 방식으로 상태를 갱신하는지 확인하는 추가 도구도 제공합니다.
 `provideCheckNoChangesConfig({exhaustive: true, interval: <milliseconds>})`를 사용하면 알림 없이 갱신된 바인딩이 없는지 주기적으로 확인할 수 있습니다.

@@ -81,7 +81,7 @@ IDE의 **터미널** 창에서 다음 작업을 수행하세요:
    ng serve
    ```
 
-   NOTE: 이 단계는 로컬 환경에서만 필요합니다!
+   참고: 이 단계는 로컬 환경에서만 필요합니다!
 
 1. 브라우저에서 `http://localhost:4200`을 열어 애플리케이션을 확인하세요.
 1. 앱이 오류 없이 빌드되는지 확인하세요.
@@ -165,7 +165,7 @@ SUMMARY: In this lesson, you created a new component for your app and added it t
 
 1. `src/app/housing-location/housing-location.css`를 열고 다음 스타일을 붙여 넣으세요:
 
-   NOTE: 브라우저에서는 `src/app/housing-location/housing-location.ts`의 `styles` 배열에 작성해도 됩니다.
+   참고: 브라우저에서는 `src/app/housing-location/housing-location.ts`의 `styles` 배열에 작성해도 됩니다.
 
    <docs-code header="src/app/housing-location/housing-location.css에 컴포넌트 스타일 추가하기" path="adev/src/content/tutorials/first-app/steps/04-interfaces/src/app/housing-location/housing-location.css"/>
 

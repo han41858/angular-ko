@@ -5,6 +5,7 @@
  */
 import {
   getTranslationDomain,
+  translateCommonFormatting,
   translateDocumentation,
   translateSignalFormsRequired,
 } from '../korean-translations.mjs';
@@ -17,6 +18,7 @@ describe('Korean generated documentation overlays', () => {
       name: 'Source description.',
       type: 'Source description.',
       description: 'Source description.',
+      returnDescription: 'Source description.',
       options: [{name: 'name', shortDescription: 'Source description.'}],
       jsdocTags: [{name: 'returns', comment: 'Source description.'}],
       rawComment: 'Source description.',
@@ -24,6 +26,7 @@ describe('Korean generated documentation overlays', () => {
     };
     const result = translateDocumentation(data, catalog);
     expect(result.description).toBe('원문 설명입니다.');
+    expect(result.returnDescription).toBe('원문 설명입니다.');
     expect(result.options[0].shortDescription).toBe('원문 설명입니다.');
     expect(result.jsdocTags[0].comment).toBe('원문 설명입니다.');
     expect(result.name).toBe(data.name);
@@ -70,6 +73,32 @@ describe('Korean generated documentation overlays', () => {
       getTranslationDomain('adev/src/content/api/core_docs_api.json', '@angular/core'),
     ).toBeUndefined();
   });
+  it('localizes only the selected primary Common formatting API entries', () => {
+    const path = 'adev/src/content/api/common_docs_api.json';
+    expect(getTranslationDomain(path, '@angular/common')).toBe('common');
+    expect(getTranslationDomain(path, '@angular/common/http')).toBeUndefined();
+    expect(
+      getTranslationDomain('adev/src/content/api/http_docs_api.json', '@angular/common'),
+    ).toBeUndefined();
+
+    const names = ['DecimalPipe', 'CurrencyPipe', 'PercentPipe', 'DatePipe', 'formatNumber'];
+    const entries = [...names, 'formatCurrency'].map((name) => ({
+      name,
+      description: 'Source description.',
+      rawComment: 'Source description.',
+    }));
+    const result = translateCommonFormatting({entries}, catalog);
+    for (const [index, name] of names.entries()) {
+      expect(result.entries[index]).toEqual({
+        name,
+        description: '원문 설명입니다.',
+        rawComment: 'Source description.',
+      });
+    }
+    expect(result.entries[5]).toBe(entries[5]);
+    expect(entries[0].description).toBe('Source description.');
+  });
+
   it('localizes only required in the Signal Forms framework API collection', () => {
     const sourcePath = 'adev/src/content/api/forms_signals_docs_api.json';
     expect(getTranslationDomain(sourcePath, '@angular/forms/signals')).toBe('forms-signals');

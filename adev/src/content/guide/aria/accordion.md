@@ -254,7 +254,7 @@ NOTE: The `multiExpandable` input defaults to `true`. Set it to `false` explicit
 
 이 모드는 폼의 섹션이나 여러 패널의 콘텐츠를 비교해야 하는 경우에 유용합니다.
 
-NOTE: `multiExpandable` 입력 프로퍼티의 기본값은 `true`입니다.
+참고: `multiExpandable` 입력 프로퍼티의 기본값은 `true`입니다.
 한 번에 하나의 패널만 펼치려면 명시적으로 `false`로 설정하세요.
 
 <!--

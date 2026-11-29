@@ -140,8 +140,9 @@ All validation rules run on every change - validation doesn't short-circuit afte
 `required()`나 `email()`과 같은 동기 유효성 검사는 실행이 즉시 종료됩니다.
 `validateHttp()`와 같은 비동기 유효성 검사는 시간이 조금 걸리기 때문에, 비동기 검사가 실행되는 중에는 `pending()` 시그널의 값이 `true`가 됩니다.
 
-유효성 검사는 값이 변경될 때마다 실행되며, 오류가 먼저 발생하는 유효성 검사가 있어도 진행 중인 검사가 중단되지는 않습니다.
-어떤 필드에 `required()` 규칙과 `email()` 규칙이 함께 있으면, 동시에 실행되며, 동시에 오류가 발생할 수 있습니다.
+필드 값이 바뀌면 동기 유효성 검사를 수행하며, 한 규칙이 실패해도 나머지 동기 규칙을 건너뛰지 않습니다.
+예를 들어 한 필드에 `required()`와 `email()` 규칙이 모두 적용되어 있으면 두 규칙을 각각 평가합니다.
+여러 규칙이 실패하면 같은 필드에 오류가 여러 개 표시될 수 있습니다.
 
 <!--
 ### Native HTML validation

@@ -453,7 +453,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
           },
           {
             // label: 'Navigate to routes',
-            label: '네비게이션',
+            label: '내비게이션',
             path: 'guide/routing/navigate-to-routes',
             contentPath: 'guide/routing/navigate-to-routes',
           },
@@ -503,7 +503,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
           },
           {
             // label: 'Testing routing and navigation',
-            label: '라우팅, 네비게이션 테스트',
+            label: '라우팅, 내비게이션 테스트',
             path: 'guide/routing/testing',
             contentPath: 'guide/routing/testing',
           },
@@ -855,7 +855,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
           },
           {
             // label: 'Testing routing and navigation',
-            label: '라우팅, 네비게이션 테스트',
+            label: '라우팅, 내비게이션 테스트',
             path: 'guide/routing/testing',
             contentPath: 'guide/routing/testing',
             status: 'new',

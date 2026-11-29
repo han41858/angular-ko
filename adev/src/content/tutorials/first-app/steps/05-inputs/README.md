@@ -14,7 +14,7 @@ NOTE: This video reflects an older syntax, but the main concepts remain valid.
 
 <docs-video src="https://www.youtube.com/embed/eM3zi_n7lNs?si=WvRGFSkW_7_zDIFD&amp;start=241"/>
 
-NOTE: 이 동영상은 이전 문법을 사용하지만 핵심 개념은 동일합니다.
+참고: 이 동영상은 이전 문법을 사용하지만 핵심 개념은 동일합니다.
 
 <!--
 ## What you'll learn
