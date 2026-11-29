@@ -575,7 +575,7 @@ export class AwesomeProfile {
 ```
 -->
 
-IMPORTANT: `resourceFromSnapshots`는 [실험적 기능](reference/releases#experimental)입니다. 지금 사용해 볼 수 있지만, 안정화되기 전까지 변경될 수 있습니다.
+중요: `resourceFromSnapshots`는 [실험적 기능](reference/releases#experimental)입니다. 지금 사용해 볼 수 있지만, 안정화되기 전까지 변경될 수 있습니다.
 
 `resourceFromSnapshots`를 사용하면 스냅샷으로 새로운 `resource` 시그널을 만들 수 있습니다.
 `computed()` 함수나 `linkedSignal`도 사용할 수 있습니다.

@@ -25,6 +25,7 @@ import {initHighlighter} from '../../shared/shiki.mjs';
 import {setHighlighterInstance} from './shiki/shiki.mjs';
 import {
   getTranslationDomain,
+  translateCommonFormatting,
   translateDocumentation,
   translateSignalFormsRequired,
   TranslationCatalog,
@@ -53,15 +54,19 @@ function parseEntryData(
       (source as Partial<EntryCollection> | null)?.moduleName,
     );
     const catalog = domain ? catalogs[domain] : undefined;
-    const formsCollection = source as Partial<EntryCollection> | null;
-    const fileContentJson =
-      domain === 'forms-signals'
-        ? catalog && Array.isArray(formsCollection?.entries)
-          ? translateSignalFormsRequired(formsCollection as EntryCollection, catalog)
-          : source
-        : catalog
-          ? translateDocumentation(source, catalog)
-          : source;
+    const collection = source as Partial<EntryCollection> | null;
+    let fileContentJson = source;
+    if (catalog) {
+      if (domain === 'forms-signals' || domain === 'common') {
+        if (Array.isArray(collection?.entries)) {
+          const translate =
+            domain === 'common' ? translateCommonFormatting : translateSignalFormsRequired;
+          fileContentJson = translate(collection as EntryCollection, catalog);
+        }
+      } else {
+        fileContentJson = translateDocumentation(source, catalog);
+      }
+    }
     if ((fileContentJson as EntryCollection).entries) {
       const symbols = Object.fromEntries(
         // TODO: refactor that, it's dirty and we can probably do better than this.

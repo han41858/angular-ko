@@ -18,7 +18,7 @@ IMPORTANT: We recommend using your local environment for this step of the tutori
 
 <docs-video src="https://www.youtube.com/embed/5K10oYJ5Y-E?si=TiuNKx_teR9baO7k&amp;start=457"/>
 
-IMPORTANT: 이 실습은 로컬 환경에서 진행하는 것을 권장합니다.
+중요: 이 실습은 로컬 환경에서 진행하는 것을 권장합니다.
 
 <!--
 ## What you'll learn

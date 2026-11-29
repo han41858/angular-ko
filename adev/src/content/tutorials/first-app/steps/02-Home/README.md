@@ -116,7 +116,7 @@ IDE의 **터미널** 창에서 다음 작업을 수행하세요:
 
 1. 다음 명령어로 앱을 빌드하고 실행하세요.
 
-   NOTE: 이 단계는 로컬 환경에서만 필요합니다!
+   참고: 이 단계는 로컬 환경에서만 필요합니다!
 
    ```shell
    ng serve
@@ -293,7 +293,7 @@ IDE의 **편집** 창에서 다음 작업을 수행하세요:
 
 1. 다음으로 에디터에서 `home.css`를 열고 다음 스타일로 내용을 수정하세요.
 
-   NOTE: 브라우저에서는 `src/app/home/home.ts`의 `styles` 배열에 작성해도 됩니다.
+   참고: 브라우저에서는 `src/app/home/home.ts`의 `styles` 배열에 작성해도 됩니다.
 
       <docs-code header="src/app/home/home.css에서 교체할 코드" path="adev/src/content/tutorials/first-app/steps/03-HousingLocation/src/app/home/home.css"/>
 

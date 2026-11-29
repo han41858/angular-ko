@@ -196,4 +196,4 @@ In a test file the migration rewrites the usage instead of skipping the output, 
 NOTE: The migration recognizes a test file by looking for an import whose path contains `jasmine` or `catalyst`. It does not recognize a file that only imports Jest or Vitest, so it skips the output there instead of rewriting it.
 -->
 
-NOTE: 마이그레이션은 임포트 경로에 `jasmine` 또는 `catalyst`가 포함되어 있는지 확인하여 테스트 파일을 식별합니다. Jest나 Vitest만 임포트하는 파일은 테스트 파일로 인식하지 않으므로 사용 코드를 다시 작성하는 대신 해당 출력을 건너뜁니다.
+참고: 마이그레이션은 임포트 경로에 `jasmine` 또는 `catalyst`가 포함되어 있는지 확인하여 테스트 파일을 식별합니다. Jest나 Vitest만 임포트하는 파일은 테스트 파일로 인식하지 않으므로 사용 코드를 다시 작성하는 대신 해당 출력을 건너뜁니다.

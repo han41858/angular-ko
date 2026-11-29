@@ -14,7 +14,7 @@ IMPORTANT: We recommend using your local environment to learn routing.
 
 <docs-video src="https://www.youtube.com/embed/-jRxG84AzCI?si=CbqIpmRpwp5ZZDnu&amp;start=345"/>
 
-IMPORTANT: 라우팅 실습은 로컬 환경에서 진행하는 것을 권장합니다.
+중요: 라우팅 실습은 로컬 환경에서 진행하는 것을 권장합니다.
 
 <!--
 ## What you'll learn

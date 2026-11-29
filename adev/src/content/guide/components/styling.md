@@ -139,10 +139,11 @@ as `::shadow` or `::part`.
 Angular는 이 모드에서 컴포넌트 인스턴스마다 고유한 HTML 어트리뷰트를 생성해서 컴포넌트 템플릿의 엘리먼트에 추가하고, 컴포넌트 스타일에도 해당 어트리뷰트를 추가합니다.
 
 이 모드를 사용하면 한 컴포넌트의 스타일이 다른 컴포넌트에 영향을 주지 않습니다.
-하지만 컴포넌트 밖에 지정된 전역 스타일은 컴포넌트에도 적용됩니다.
+다만 컴포넌트 밖에 정의된 전역 스타일은 컴포넌트 안의 엘리먼트에 영향을 줄 수 있습니다.
 
-에뮬레이션 모드에서 Angular는 [Shadow DOM](https://developer.mozilla.org/docs/Web/Web_Components/Using_shadow_DOM)을 사용하지 않고 [`:host`](https://developer.mozilla.org/docs/Web/CSS/:host)와 [`:host-context()`](https://developer.mozilla.org/docs/Web/CSS/:host-context) 가상 클래스를 지원합니다.
-이런 가상 클래스들은 컴파일 과정에서 어트리뷰트로 변경되어 실행 시점에 네이티브 가상 클래스와 충돌하지 않도록 변환됩니다.
+에뮬레이션 모드에서 Angular는 [Shadow DOM](https://developer.mozilla.org/docs/Web/Web_Components/Using_shadow_DOM)에 의존하지 않고 [`:host`](https://developer.mozilla.org/docs/Web/CSS/:host) 가상 클래스와 [`:host-context()`](https://developer.mozilla.org/docs/Web/CSS/:host-context) 가상 클래스를 지원합니다.
+최신 브라우저에서는 네이티브 `:host-context()`의 사용을 중단하도록 권고하지만, Angular 컴파일러는 에뮬레이션 모드에서 이를 완전히 지원합니다.
+컴파일러는 두 가상 클래스를 어트리뷰트로 변환하므로, 실행 시 브라우저 호환성이나 CSS 선택자 우선순위 등 네이티브 가상 클래스의 규칙을 그대로 따르지 않습니다.
 Angular의 에뮬레이션 모드는 `::shadow`나 `::part`와 같은 Shadow DOM 가상 클래스는 지원하지 않습니다.
 
 #### `::ng-deep`
@@ -173,7 +174,7 @@ For example:
 -->
 
 Angular는 캡슐화를 에뮬레이션하는 가상 클래스, `::ng-deep`을 지원합니다.
-**하지만 Angular 팀은 `::ng-deep` 사용을 강하게 비권장합니다.**
+**하지만 Angular 팀은 새 코드에서 `::ng-deep`을 사용하지 않도록 강하게 권고합니다.**
 이 API는 하위 호환성을 위해 남아있는 것입니다.
 
 `::ng-deep` 셀렉터를 사용하면 이 셀렉터 뒷부분은 Angular의 뷰 캡슐화가 적용되지 않습니다.

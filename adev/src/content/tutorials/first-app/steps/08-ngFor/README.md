@@ -14,7 +14,7 @@ NOTE: This video reflects an older syntax, but the main concepts remain valid.
 
 <docs-video src="https://www.youtube.com/embed/eM3zi_n7lNs?si=MIl5NcRxvcLjYt5f&amp;start=477"/>
 
-NOTE: 이 동영상은 이전 문법을 사용하지만 핵심 개념은 동일합니다.
+참고: 이 동영상은 이전 문법을 사용하지만 핵심 개념은 동일합니다.
 
 <!--
 ## What you'll learn
@@ -78,7 +78,7 @@ In the `Home` there is only a single housing location. In this step, you will ad
 1. `Home` 클래스에 `housingLocationList` 프로퍼티를 추가하세요. 다음 코드와 같이 수정하세요:
    <docs-code language="angular-ts"  header="home.ts에 housingLocationList 프로퍼티 추가하기" path="adev/src/content/tutorials/first-app/steps/09-services/src/app/home/home.ts" visibleLines="[26,127]"/>
 
-   IMPORTANT: `@Component` 데코레이터는 삭제하지 마세요. 다음 단계에서 이 코드를 수정합니다.
+   중요: `@Component` 데코레이터는 삭제하지 마세요. 다음 단계에서 이 코드를 수정합니다.
 
 </docs-step>
 

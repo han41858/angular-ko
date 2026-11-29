@@ -138,7 +138,7 @@ Update `app.ts` to include a `@loading` block with a minimum parameter of `1s` a
 NOTE: this example uses two parameters, separated by the ; character.
 -->
 
-NOTE: 이 예제에서는 두 인자를 세미콜론(`;`)으로 구분합니다.
+참고: 이 예제에서는 두 인자를 세미콜론(`;`)으로 구분합니다.
 
 </docs-step>
 
