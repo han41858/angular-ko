@@ -319,9 +319,8 @@ export class UserProfile {
 
 When a `RedirectCommand` is thrown:
 
-1. `RouterOutlet` catches the command and initiates navigation to the specified redirect destination.
-2. If nested outlets or template error boundaries exist, Angular deduplicates the command to ensure the navigation is only triggered once.
-3. The error component (if configured) renders during the transition.
+- `RouterOutlet` catches the command and initiates navigation to the specified redirect destination.
+- The error component (if configured) renders during the transition.
 
 NOTE: If a `RedirectCommand` is thrown and no `errorComponent` is configured, the router initiates the navigation and intentionally swallows the error to prevent it from being logged as a crash by the global `ErrorHandler`.
 -->
@@ -358,9 +357,8 @@ export class UserProfile {
 
 `RedirectCommand`를 던지면 다음과 같이 동작합니다.
 
-1. `RouterOutlet`이 명령을 포착하고 지정된 리다이렉트 대상으로 내비게이션을 시작합니다.
-2. 중첩 아웃렛이나 템플릿 오류 경계가 있다면 Angular는 중복 명령을 제거해 내비게이션이 한 번만 시작되도록 합니다.
-3. 전환 중에는 오류 컴포넌트를 설정한 경우 해당 컴포넌트가 렌더링됩니다.
+- `RouterOutlet`이 명령을 포착하고 지정된 리다이렉트 대상으로 내비게이션을 시작합니다.
+- 전환 중에는 오류 컴포넌트를 설정한 경우 해당 컴포넌트가 렌더링됩니다.
 
 참고: `errorComponent`가 설정되지 않은 상태에서 `RedirectCommand`를 던지면 라우터가 내비게이션을 시작하고, 전역 `ErrorHandler`가 이를 애플리케이션 충돌로 기록하지 않도록 해당 오류를 더 이상 전파하지 않습니다.
 
