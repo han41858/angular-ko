@@ -110,7 +110,7 @@ Perform these steps in a command-line tool on the computer you want to use for t
 
 <!--
 <docs-step title="Identify the version of `node.js` that Angular requires">
-Angular requires an active LTS or maintenance LTS version of Node. Let's confirm your version of `node.js`. For information about specific version requirements, see the engines property in the [package.json file](https://unpkg.com/browse/@angular/core@15.1.5/package.json).
+Use the [Angular version compatibility table](/reference/versions#actively-supported-versions) to find the Node.js versions supported by the Angular version you plan to install. If you are installing the latest Angular CLI for this tutorial, check the row for the latest stable Angular version.
 
 From a **Terminal** window:
 
@@ -123,7 +123,8 @@ From a **Terminal** window:
 
 <a id="identify-the-version-of-nodejs-that-angular-requires"></a>
 
-Angular에는 활성 LTS 또는 유지보수 LTS 버전의 Node가 필요합니다. 설치된 `node.js` 버전을 확인해 보겠습니다. 구체적인 버전 요구 사항은 [package.json 파일](https://unpkg.com/browse/@angular/core@15.1.5/package.json)의 engines 프로퍼티를 참고하세요.
+[Angular 버전 호환성 표](/reference/versions#actively-supported-versions)에서 설치할 Angular 버전이 지원하는 Node.js 버전을 확인하세요.
+이 튜토리얼을 위해 최신 Angular CLI를 설치한다면 현재 안정 버전의 행을 확인하세요.
 
 **터미널** 창에서 다음 작업을 수행하세요:
 

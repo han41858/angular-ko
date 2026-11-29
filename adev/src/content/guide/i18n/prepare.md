@@ -591,18 +591,14 @@ After the pluralization category, enter the default text \(English\) surrounded 
 pluralization_category { }
 ```
 
-The following pluralization categories are available for English and may change based on the locale.
+Named categories such as `zero`, `one`, `two`, `few`, `many`, and `other` follow the plural rules of the locale.
+English cardinal plurals use `one` and `other`. Korean cardinal plurals use only `other`.
 
-| Pluralization category | Details                    | Example                    |
-| :--------------------- | :------------------------- | :------------------------- |
-| `zero`                 | Quantity is zero           | `=0 { }` <br /> `zero { }` |
-| `one`                  | Quantity is 1              | `=1 { }` <br /> `one { }`  |
-| `two`                  | Quantity is 2              | `=2 { }` <br /> `two { }`  |
-| `few`                  | Quantity is 2 or more      | `few { }`                  |
-| `many`                 | Quantity is a large number | `many { }`                 |
-| `other`                | The default quantity       | `other { }`                |
+Use `=0`, `=1`, or another exact-value selector to match that number regardless of the locale.
+For example, `=0` matches exactly zero; the named category `zero` matches only when the locale's rules select it.
 
-If none of the pluralization categories match, Angular uses `other` to match the standard fallback for a missing category.
+Angular checks for an exact match first, then for the locale's named category.
+If there is no matching clause, Angular uses `other`.
 
 ```html
 other { default_quantity }
@@ -639,18 +635,14 @@ The `few` category never matches.
 pluralization_category { }
 ```
 
-영어에서는 다음 복수형 범주를 사용할 수 있으며, 지역에 따라 달라질 수 있습니다.
+`zero`, `one`, `two`, `few`, `many`, `other` 같은 이름이 있는 범주는 지역별 복수형 규칙을 따릅니다.
+수를 셀 때 영어는 `one`과 `other`를 사용하고, 한국어는 `other`만 사용합니다.
 
-| 복수형 범주 | 설명                 | 예제                       |
-| :---------- | :------------------- | :------------------------- |
-| `zero`      | 수량이 0입니다.      | `=0 { }` <br /> `zero { }` |
-| `one`       | 수량이 1입니다.      | `=1 { }` <br /> `one { }`  |
-| `two`       | 수량이 2입니다.      | `=2 { }` <br /> `two { }`  |
-| `few`       | 수량이 2 이상입니다. | `few { }`                  |
-| `many`      | 수량이 큰 수입니다.  | `many { }`                 |
-| `other`     | 기본 수량입니다.     | `other { }`                |
+지역과 관계없이 특정 수와 정확히 일치시키려면 `=0`, `=1`과 같은 조건을 사용하세요.
+예를 들어 `=0`은 값이 정확히 0일 때 일치하지만, `zero`는 해당 지역의 규칙이 이 범주를 선택할 때만 일치합니다.
 
-일치하는 복수형 범주가 없으면 Angular는 누락된 범주를 위한 표준 대체값으로 `other`를 사용합니다.
+Angular는 정확히 일치하는 수가 있는지 먼저 확인한 뒤 지역의 복수형 범주를 확인합니다.
+일치하는 절이 없으면 `other`를 사용합니다.
 
 ```html
 other { default_quantity }
@@ -714,8 +706,8 @@ Review the following details in the previous code example.
 | :-------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
 | `minutes`                         | The first parameter specifies the component property is `minutes` and determines the number of minutes.               |
 | `plural`                          | The second parameter specifies the ICU clause is `plural`.                                                            |
-| `=0 {just now}`                   | For zero minutes, the pluralization category is `=0`. The value is `just now`.                                        |
-| `=1 {one minute}`                 | For one minute, the pluralization category is `=1`. The value is `one minute`.                                        |
+| `=0 {just now}`                   | The exact-value selector `=0` matches zero minutes. The value is `just now`.                                        |
+| `=1 {one minute}`                 | The exact-value selector `=1` matches one minute. The value is `one minute`.                                        |
 | `other {{{minutes}} minutes ago}` | For any unmatched cardinality, the default pluralization category is `other`. The value is `{{minutes}} minutes ago`. |
 
 `{{minutes}}` is an [interpolation](guide/templates/binding#render-dynamic-text-with-text-interpolation).
@@ -754,8 +746,8 @@ HTML 마크업과 [문자열 바인딩](guide/templates/binding#render-dynamic-t
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------ |
 | `minutes`                         | 첫 번째 인자는 컴포넌트 프로퍼티를 `minutes`로 지정하며, 분 단위의 수를 결정합니다.                                 |
 | `plural`                          | 두 번째 인자는 ICU 절을 `plural`로 지정합니다.                                                                      |
-| `=0 {just now}`                   | 0분이면 복수형 범주는 `=0`입니다. 값은 `just now`입니다.                                                            |
-| `=1 {one minute}`                 | 1분이면 복수형 범주는 `=1`입니다. 값은 `one minute`입니다.                                                          |
+| `=0 {just now}`                   | `=0`은 정확히 0분일 때 일치합니다. 값은 `just now`입니다.                                                            |
+| `=1 {one minute}`                 | `=1`은 정확히 1분일 때 일치합니다. 값은 `one minute`입니다.                                                          |
 | `other {{{minutes}} minutes ago}` | 어느 범주와도 일치하지 않는 수량에는 기본 복수형 범주인 `other`를 사용합니다. 값은 `{{minutes}} minutes ago`입니다. |
 
 `{{minutes}}`는 [문자열 바인딩](guide/templates/binding#render-dynamic-text-with-text-interpolation)입니다.
