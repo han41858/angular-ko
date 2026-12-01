@@ -231,10 +231,11 @@ email.setValue('angularrox@gmail.com');
 ```
 
 <!--
-## `FormArray`: Dynamic, Homogenous Collections
+## `FormArray`: Dynamic, Homogeneous Collections
 -->
 
 <a id="formarray-dynamic-homogenous-collections"></a>
+<a id="formarray-dynamic-homogeneous-collections"></a>
 
 ## `FormArray`: 같은 타입의 컨트롤을 동적으로 관리하기
 

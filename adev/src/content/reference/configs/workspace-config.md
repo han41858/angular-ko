@@ -606,7 +606,7 @@ For details of those options and their possible values, see the [Angular CLI Ref
 ### 추가 개발 서버 옵션
 
 <!--
-The dev-server comes with its own set of options that generaly correspond to the options available for the [`ng serve`](cli/serve) command.
+The dev-server comes with its own set of options that generally correspond to the options available for the [`ng serve`](cli/serve) command.
 -->
 
 개발 서버는 자체 옵션을 제공하며, 일반적으로 [`ng serve`](cli/serve) 명령어에서 사용할 수 있는 옵션에 대응합니다.
