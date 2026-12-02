@@ -134,6 +134,7 @@ Angular 공식 문서 사이트의 한국어 번역과 사이트 유지보수에
 - Use `pnpm` for package management.
 - Use `pnpm bazel test //target` to run tests.
 - Before submitting a PR or pushing a new commit, make sure the lint check `pnpm lint` passes.
+- fixup commits are squashed and rebased before merge, no need to do it manually.
 
 ### Key Documentation
 

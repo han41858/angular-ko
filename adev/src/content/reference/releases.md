@@ -239,13 +239,12 @@ All major releases are typically supported for 24 months.
 <!--
 The following table provides the status for Angular versions under support.
 
-| Version | Status | Released   | Active ends | LTS ends   |
-| :------ | :----- | :--------- | :---------- | :--------- |
-| ^22.0.0 | Active | 2026-06-03 | 2027-06     | 2028-06    |
-| ^21.0.0 | LTS    | 2025-11-19 | 2026-06-03  | 2027-06    |
-| ^20.0.0 | LTS    | 2025-05-28 | 2025-11-19  | 2026-11-28 |
+| Version | Status | Released   | Active ends | LTS ends |
+| :------ | :----- | :--------- | :---------- | :------- |
+| ^22.0.0 | Active | 2026-06-03 | 2027-06     | 2028-06  |
+| ^21.0.0 | LTS    | 2025-11-19 | 2026-06-03  | 2027-06  |
 
-IMPORTANT: Angular versions v2 to v19 are no longer supported.
+IMPORTANT: Angular versions v2 to v20 are no longer supported.
 -->
 
 다음 표는 지원 중인 Angular 버전의 상태를 보여 줍니다.
@@ -254,9 +253,8 @@ IMPORTANT: Angular versions v2 to v19 are no longer supported.
 | :------ | :-------- | :---------- | :------------- | :--------- |
 | ^22.0.0 | 활성 지원 | 2026-06-03  | 2027-06        | 2028-06    |
 | ^21.0.0 | LTS       | 2025-11-19  | 2026-06-03     | 2027-06    |
-| ^20.0.0 | LTS       | 2025-05-28  | 2025-11-19     | 2026-11-28 |
 
-중요: Angular v2부터 v19까지는 더 이상 지원하지 않습니다.
+중요: Angular v2부터 v20까지는 더 이상 지원하지 않습니다.
 
 <!--
 ### LTS fixes
