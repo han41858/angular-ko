@@ -287,18 +287,78 @@ TIP: `ctx.params()`처럼 파라미터 객체 전체를 반환하지 말고 `ctx
 <!--
 ## Parallel execution
 
-Data resolvers execute sequentially from parent route to child route. If a parent route resolver takes 200ms and a child route resolver takes 300ms, the navigation is blocked for 500ms.
+Data resolvers execute sequentially from parent route to child route. If a parent route resolver takes 200ms, a child route resolver takes 300ms, and a grandchild route resolver takes 200ms, the navigation is blocked for 700ms.
 
 Route resources across the matched route hierarchy run concurrently, so the same navigation completes in 300ms, the time of the slowest resource. Resources that depend on data from an ancestor route also set up immediately instead of waiting; see [Chaining a resource off an ancestor resource](#chaining-a-resource-off-an-ancestor-resource).
+
+```mermaid
+---
+displayMode: compact
+config:
+  gantt:
+    useWidth: 860
+    leftPadding: 195
+    rightPadding: 40
+    barHeight: 34
+    barGap: 4
+    fontSize: 14
+    sectionFontSize: 14
+---
+gantt
+  dateFormat x
+  axisFormat %Lms
+  tickInterval 100millisecond
+  todayMarker off
+  section Data resolvers (700ms)
+    Parent (200ms)     : 0, 200
+    Child (300ms)      : active, 200, 500
+    Grandchild (200ms) : done, 500, 700
+    Route activates    : milestone, 699, 699
+  section Route resources (300ms)
+    Parent (200ms)     : 0, 200
+    Child (300ms)      : active, 0, 300
+    Grandchild (200ms) : done, 0, 200
+    Route activates    : milestone, 300, 300
+```
 -->
 
 <a id="parallel-execution"></a>
 
 ## 병렬 실행
 
-데이터 리졸버는 상위 라우팅 규칙에서 하위 라우팅 규칙 순서로 실행됩니다. 상위 라우팅 규칙의 리졸버가 200ms, 하위 라우팅 규칙의 리졸버가 300ms 걸리면 내비게이션은 500ms 동안 대기합니다.
+데이터 리졸버는 부모 라우팅 규칙에서 자식 라우팅 규칙으로 순차 실행됩니다. 부모, 자식, 손자 라우팅 규칙의 리졸버에 각각 200ms, 300ms, 200ms가 걸리면 내비게이션은 700ms 동안 대기합니다.
 
 매칭된 라우팅 규칙 계층의 리소스는 동시에 실행되므로, 같은 내비게이션을 가장 느린 리소스의 실행 시간인 300ms에 완료할 수 있습니다. 상위 라우팅 규칙의 데이터에 의존하는 리소스도 기다리지 않고 바로 초기화됩니다. [상위 리소스에 연결하기](#chaining-a-resource-off-an-ancestor-resource)를 참고하세요.
+
+```mermaid
+---
+displayMode: compact
+config:
+  gantt:
+    useWidth: 860
+    leftPadding: 195
+    rightPadding: 40
+    barHeight: 34
+    barGap: 4
+    fontSize: 14
+    sectionFontSize: 14
+---
+gantt
+  dateFormat x
+  axisFormat %Lms
+  tickInterval 100millisecond
+  todayMarker off
+  section 데이터 리졸버 (700ms)
+    부모 (200ms)     : 0, 200
+    자식 (300ms)      : active, 200, 500
+    손자 (200ms) : done, 500, 700
+    라우팅 규칙 활성화    : milestone, 699, 699
+  section 라우팅 규칙의 리소스 (300ms)
+    부모 (200ms)     : 0, 200
+    자식 (300ms)      : active, 0, 300
+    손자 (200ms) : done, 0, 200
+    라우팅 규칙 활성화    : milestone, 300, 300
+```
 
 <!--
 ## Resource inheritance
