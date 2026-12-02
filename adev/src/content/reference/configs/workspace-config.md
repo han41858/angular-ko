@@ -1175,16 +1175,16 @@ The `security` option is an object that enables individual security features.
 `security` 옵션은 개별 보안 기능을 활성화하는 객체입니다.
 
 <!--
-| Options        | Details                                                                                                                                                                                                                   |
-| :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `autoCsp`      | Generates a hash-based Content Security Policy when set to `true`, or to `{"unsafeEval": true}` to also allow `eval`. See [Hash inline scripts with `autoCsp`](best-practices/security#hash-inline-scripts-with-autocsp). |
-| `allowedHosts` | The hostnames allowed to access the server-side application. See [Preventing Server-Side Request Forgery (SSRF)](best-practices/security#preventing-server-side-request-forgery-ssrf).                                    |
+| Options        | Details                                                                                                                                                                                                                                                                                                       |
+| :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `autoCsp`      | Generates a hash-based Content Security Policy when set to `true`, or to `{"unsafeEval": true}` to also allow `eval`. See [Hash inline scripts with `autoCsp`](best-practices/security#hash-inline-scripts-with-autocsp).                                                                                     |
+| `allowedHosts` | The hostnames (and optional ports, such as `example.com:443` or `*.example.com:8443`) allowed to access the server-side application. Omitting a port allows any port for that host. See [Preventing Server-Side Request Forgery (SSRF)](best-practices/security#preventing-server-side-request-forgery-ssrf). |
 -->
 
 | 옵션           | 설명                                                                                                                                                                                                                                  |
 | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `autoCsp`      | `true`로 설정하면 해시 기반 콘텐츠 보안 정책을 생성합니다. `{"unsafeEval": true}`로 설정하면 `eval`도 허용합니다. [`autoCsp`로 인라인 스크립트 해시 생성하기](best-practices/security#hash-inline-scripts-with-autocsp)를 참고하세요. |
-| `allowedHosts` | 서버 측 애플리케이션에 접근하도록 허용된 호스트 이름입니다. [서버 측 요청 위조(SSRF) 방지하기](best-practices/security#preventing-server-side-request-forgery-ssrf)를 참고하세요.                                                     |
+| `allowedHosts` | 서버 측 애플리케이션에 접근하도록 허용할 호스트 이름입니다. `example.com:443`이나 `*.example.com:8443`처럼 포트를 함께 지정할 수 있습니다. 포트를 생략하면 해당 호스트의 모든 포트를 허용합니다. [서버 측 요청 위조(SSRF) 방지하기](best-practices/security#preventing-server-side-request-forgery-ssrf)를 참고하세요. |
 
 <!--
 ### Output path configuration
