@@ -100,11 +100,24 @@ impl<'a> ClassVisitor<'a> {
     }
 
     fn process_classes(&mut self) {
-        for (_, &node_id) in self.semantic.classes().iter_enumerated() {
-            let node = self.semantic.nodes().get_node(node_id);
-            let oxc_ast::AstKind::Class(class) = node.kind() else {
-                continue;
-            };
+        // Visit classes in post-order (inner before enclosing outer, disjoint siblings in source
+        // order) to match ngtsc's `Visitor._visit`, which recurses via `ts.visitEachChild` before
+        // `visitClassDeclaration`. Downstream `ConstantPool` allocations (such as Closure
+        // `MSG_<FILE>_<N>` names) depend on this class compilation order.
+        let semantic = self.semantic;
+        let mut classes: Vec<_> = semantic
+            .classes()
+            .iter_enumerated()
+            .filter_map(|(_, &node_id)| {
+                Some((
+                    node_id,
+                    semantic.nodes().get_node(node_id).kind().as_class()?,
+                ))
+            })
+            .collect();
+        classes.sort_by_key(|(_, class)| (class.span.end, std::cmp::Reverse(class.span.start)));
+
+        for (node_id, class) in classes {
             self.process_class(class, node_id);
         }
     }
@@ -3811,5 +3824,52 @@ export class LiteralCmp {}
             literal.template.as_ref().and_then(|t| t.get_optional()),
             Some("<b>lit</b>".to_string())
         );
+    }
+
+    #[test]
+    fn test_process_classes_post_order_for_nested_and_sibling_components() {
+        let source = r#"
+import { Component } from '@angular/core';
+
+@Component({ selector: 'outer', template: '<p i18n>outer</p>' })
+export class OuterCmp {
+  buildHelper() {
+    @Component({ selector: 'inner', template: '<p i18n>inner</p>' })
+    class InnerCmp {}
+    return InnerCmp;
+  }
+}
+
+@Component({ selector: 'second', template: '<p i18n>second</p>' })
+export class SecondCmp {}
+"#;
+
+        let allocator = oxc_allocator::Allocator::default();
+        let ret = oxc_parser::Parser::new(&allocator, source, oxc_span::SourceType::ts()).parse();
+        let semantic_ret = oxc_semantic::SemanticBuilder::new()
+            .with_build_nodes(true)
+            .with_class_table(true)
+            .build(&ret.program);
+        let converter = Utf8ToUtf16::new(source);
+        let analysis = analyze_parsed(
+            Path::new("/test/app.ts"),
+            0,
+            source,
+            &ret.program,
+            &ret.module_record,
+            &semantic_ret.semantic,
+            &converter,
+            false,
+            true,
+            false,
+            true,
+        );
+
+        let class_names: Vec<&str> = analysis
+            .classes
+            .iter()
+            .filter_map(|c| c.class_name.as_deref())
+            .collect();
+        assert_eq!(class_names, vec!["InnerCmp", "OuterCmp", "SecondCmp"]);
     }
 }

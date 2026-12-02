@@ -1042,7 +1042,7 @@ Angular는 헤더 기반 [서버 측 요청 위조(SSRF)](https://developer.mozi
 ### 허용할 호스트 설정하기
 
 <!--
-To allow specific hostnames, you need to add them to the allowlist. This is critical for ensuring your application works correctly and securely when deployed. The patterns support wildcards for flexible hostname matching.
+To allow specific hostnames, you need to add them to the allowlist. This is critical for ensuring your application works correctly and securely when deployed. The patterns support wildcards and optional ports for flexible host matching.
 
 You can configure the `allowedHosts` option in your `angular.json`:
 
@@ -1089,12 +1089,22 @@ For the Node.js variant `AngularNodeAppEngine`, you can also provide `NG_ALLOWED
 export NG_ALLOWED_HOSTS="example.com,*.trusted-example.com"
 ```
 
+#### Restricting ports
+
+Omitting a port from an `allowedHosts` entry allows requests on any port for that host. To restrict requests to specific ports, append `:port` to an entry:
+
+- `example.com:443`: Allows `example.com` only on port `443` (including default `https://example.com` requests).
+- `*.example.com:8443`: Allows any subdomain of `example.com` only on port `8443`.
+- `[::1]:4200`: Allows the IPv6 loopback address only on port `4200`.
+- `localhost:*`: Allows `localhost` on any port.
+- `*:8443`: Allows any host on port `8443`.
+
 IMPORTANT: You can use `*` as a value in `allowedHosts` to allow all hostnames, though this is generally discouraged and presents a security risk. Accepting any host header can expose your application to host header injection and [Server-Side Request Forgery (SSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF) attacks. This configuration should only be used when validation for `Host` and `X-Forwarded-Host` headers is performed in another layer, such as a load balancer or reverse proxy. For better security, we recommend using an explicit list of allowed hosts whenever possible. See [GHSA-x288-3778-4hhx](https://github.com/angular/angular-cli/security/advisories/GHSA-x288-3778-4hhx) for more details.
 -->
 
 특정 호스트 이름을 허용하려면 허용 목록에 추가해야 합니다.
 이는 배포된 애플리케이션이 올바르고 안전하게 동작하는 데 필수적입니다.
-패턴에서 와일드카드를 지원하므로 호스트 이름을 유연하게 일치시킬 수 있습니다.
+패턴에 와일드카드와 포트를 지정해 허용할 호스트를 유연하게 설정할 수 있습니다.
 
 `angular.json`에서 `allowedHosts` 옵션을 설정할 수 있습니다.
 
@@ -1140,6 +1150,19 @@ Node.js용 `AngularNodeAppEngine`에서는 `NG_ALLOWED_HOSTS` 환경 변수(쉼�
 ```bash {hideDollar}
 export NG_ALLOWED_HOSTS="example.com,*.trusted-example.com"
 ```
+
+<a id="restricting-ports"></a>
+
+#### 포트 제한하기
+
+`allowedHosts` 항목에 포트를 지정하지 않으면 해당 호스트의 모든 포트로 들어오는 요청을 허용합니다.
+특정 포트로 들어오는 요청만 허용하려면 항목 끝에 `:port`를 붙이세요.
+
+- `example.com:443`: `example.com`의 `443`번 포트만 허용합니다. 포트를 생략한 `https://example.com` 요청도 포함됩니다.
+- `*.example.com:8443`: `example.com`의 모든 하위 도메인에서 `8443`번 포트만 허용합니다.
+- `[::1]:4200`: IPv6 루프백 주소의 `4200`번 포트만 허용합니다.
+- `localhost:*`: `localhost`의 모든 포트를 허용합니다.
+- `*:8443`: 호스트에 관계없이 `8443`번 포트를 허용합니다.
 
 중요: `allowedHosts` 값으로 `*`를 사용하면 모든 호스트 이름을 허용할 수 있지만, 일반적으로 권장하지 않으며 보안 위험이 있습니다.
 임의의 Host 헤더를 허용하면 애플리케이션이 Host 헤더 인젝션과 [서버 측 요청 위조(SSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF) 공격에 노출될 수 있습니다.
