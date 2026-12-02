@@ -249,7 +249,11 @@ export class ResourceImpl<T, R> extends BaseWritableResource<T> implements Resou
 
     const cacheState = injector.get(CACHE_ACTIVE, undefined, {optional: true}) ?? {isActive: false};
 
-    this.transferState = injector.get(TransferState, undefined, {optional: true}) ?? undefined;
+    // On the client `TransferState` is only read with hydration, which provides the lookup.
+    this.transferState =
+      typeof ngServerMode !== 'undefined' && ngServerMode
+        ? (injector.get(TransferState, undefined, {optional: true}) ?? undefined)
+        : cacheState.getTransferState?.(injector);
 
     const paramsSignal = isSignal(request)
       ? request
@@ -331,7 +335,7 @@ export class ResourceImpl<T, R> extends BaseWritableResource<T> implements Resou
         return {
           extRequest,
           status,
-          previousStatus: previous ? projectStatusOfState(previous.value) : 'idle',
+          previousStatus: previous ? untracked(() => projectStatusOfState(previous.value)) : 'idle',
           stream,
         };
       },
