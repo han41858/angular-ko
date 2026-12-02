@@ -228,8 +228,8 @@ These aliases are used by several animation functions.
 
 ```ts {hideCopy}
 
-transition ( ':enter', [ … ] ); // alias for void => _
-transition ( ':leave', [ … ] ); // alias for _ => void
+transition ( ':enter', [ … ] ); // alias for void => *
+transition ( ':leave', [ … ] ); // alias for * => void
 
 ```
 
@@ -242,8 +242,8 @@ Use the aliases `:enter` and `:leave` to target HTML elements that are inserted 
 
 ```ts {hideCopy}
 
-transition ( ':enter', [ … ] ); // void => _의 별칭
-transition ( ':leave', [ … ] ); // _ => void의 별칭
+transition ( ':enter', [ … ] ); // void => *의 별칭
+transition ( ':leave', [ … ] ); // * => void의 별칭
 
 ```
 
