@@ -15,7 +15,7 @@ import {Theme, ThemeManager} from '../../services/theme-manager.service';
 import {Version, signal} from '@angular/core';
 import {of} from 'rxjs';
 import {VersionManager} from '../../services/version-manager.service';
-import {Search, WINDOW} from '@angular/docs';
+import {NavigationState, Search, WINDOW} from '@angular/docs';
 import {PAGE_PREFIX} from '../../constants/pages';
 
 describe('Navigation', () => {
@@ -60,6 +60,22 @@ describe('Navigation', () => {
     fixture = TestBed.createComponent(Navigation);
     component = fixture.componentInstance;
     await fixture.whenStable();
+  });
+
+  it('should lock page scrolling only while mobile navigation is open', async () => {
+    const navigationState = TestBed.inject(NavigationState);
+
+    navigationState.setMobileNavigationListVisibility(true);
+    await fixture.whenStable();
+
+    expect(document.documentElement.style.overflowY).toBe('scroll');
+    expect(document.body.style.overflowY).toBe('hidden');
+
+    navigationState.setMobileNavigationListVisibility(false);
+    await fixture.whenStable();
+
+    expect(document.documentElement.style.overflowY).toBe('');
+    expect(document.body.style.overflowY).toBe('');
   });
 
   it('should append active class to DOCS_ROUTE when DOCS_ROUTE is active', async () => {
