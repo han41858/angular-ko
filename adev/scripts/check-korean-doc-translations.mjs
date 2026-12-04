@@ -159,8 +159,8 @@ for (const domain of domains) {
       }
     }
   }
-  console.log(
-    `${domain}: ${fields.length} prose fields, ${sources.size} unique sources, ${missing.length} missing, ${stale.length} stale, ${issues.length} structural issues`,
+  process.stdout.write(
+    `${domain}: ${fields.length} prose fields, ${sources.size} unique sources, ${missing.length} missing, ${stale.length} stale, ${issues.length} structural issues\n`,
   );
   for (const field of missing.slice(0, 10))
     console.error(`Missing: ${field.location}: ${field.source.slice(0, 100)}`);
