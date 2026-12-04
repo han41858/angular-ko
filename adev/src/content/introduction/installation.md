@@ -174,7 +174,84 @@ In your terminal, run the CLI command [`ng new`](cli/new) with the desired proje
 ```shell
 ng new <project-name>
 ```
+-->
 
+터미널에서 Angular CLI [`ng new`](cli/new) 명령을 실행하면서 프로젝트 이름을 지정하세요.
+이 문서에서는 `my-first-angular-app`라는 프로젝트 이름을 사용하겠습니다.
+
+```shell
+
+ng new <프로젝트-이름>
+
+```
+
+<!--
+If you prefer not to install the Angular CLI globally, you can skip the previous step and create the project with your package manager instead. This runs `ng new` for you and supports all of its options:
+
+<docs-code-multifile>
+  <docs-code
+    header="npm"
+    language="shell"
+    >
+    npm init @angular@latest <project-name>
+    </docs-code>
+  <docs-code
+    header="pnpm"
+    language="shell"
+    >
+    pnpm create @angular <project-name>
+    </docs-code>
+  <docs-code
+    header="yarn"
+    language="shell"
+    >
+    yarn create @angular <project-name>
+    </docs-code>
+  <docs-code
+    header="bun"
+    language="shell"
+    >
+    bun create @angular <project-name>
+    </docs-code>
+</docs-code-multifile>
+
+The Angular CLI is installed as a local dependency of the new project, so you can still run its commands from the project directory through your package manager, for example `npx ng generate component`.
+-->
+
+Angular CLI를 전역으로 설치하지 않으려면 이전 단계를 건너뛰고 패키지 관리자를 사용하여 프로젝트를 생성할 수 있습니다.
+패키지 관리자는 `ng new`를 대신 실행하며, 이 명령의 모든 옵션을 지원합니다:
+
+<docs-code-multifile>
+  <docs-code
+    header="npm"
+    language="shell"
+    >
+    npm init @angular@latest <project-name>
+    </docs-code>
+  <docs-code
+    header="pnpm"
+    language="shell"
+    >
+    pnpm create @angular <project-name>
+    </docs-code>
+  <docs-code
+    header="yarn"
+    language="shell"
+    >
+    yarn create @angular <project-name>
+    </docs-code>
+  <docs-code
+    header="bun"
+    language="shell"
+    >
+    bun create @angular <project-name>
+    </docs-code>
+</docs-code-multifile>
+
+Angular CLI는 프로젝트의 로컬 의존성으로 설치됩니다.
+따라서 프로젝트 디렉터리에서 패키지 관리자를 사용하여 CLI 명령을 실행할 수 있습니다. 예를 들어 `npx ng generate component`를 실행하면 됩니다.
+
+<!--
 You will be presented with some configuration options for your project. Use the arrow and enter keys to navigate and select which options you desire.
 
 If you don't have any preferences, just hit the enter key to take the default options and continue with the setup.
@@ -188,15 +265,6 @@ After you select the configuration options and the CLI runs through the setup, y
 
 At this point, you're now ready to run your project locally!
 -->
-
-터미널에서 Angular CLI [`ng new`](cli/new) 명령을 실행하면서 프로젝트 이름을 지정하세요.
-이 문서에서는 `my-first-angular-app`라는 프로젝트 이름을 사용하겠습니다.
-
-```shell
-
-ng new <프로젝트-이름>
-
-```
 
 프로젝트를 생성하면서 몇 가지 옵션을 선택하게 됩니다.
 화살표 키와 엔터 키를 사용해서 원하는 옵션을 고르면 됩니다.
