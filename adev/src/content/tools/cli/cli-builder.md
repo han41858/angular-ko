@@ -257,7 +257,7 @@ You can provide the following schema for type validation of these values.
 
 ```json {header: "schema.json"}
 {
-  "$schema": "https://json-schema.org/schema",
+  "$schema": "http://json-schema.org/schema",
   "type": "object",
   "properties": {
     "source": {
@@ -269,6 +269,8 @@ You can provide the following schema for type validation of these values.
   }
 }
 ```
+
+HELPFUL: The `$schema` value is an identifier, not a link, and the Angular CLI only recognizes it with `http`. Using `https` makes the builder fail with an error when the schema is loaded.
 
 HELPFUL: This is a minimal example, but the use of a schema for validation can be very powerful.
 For more information, see the [JSON schemas website](https://json-schema.org).
@@ -320,7 +322,7 @@ These values are accessed on `options.source` and `options.destination`.
 
 ```json {header: "schema.json"}
 {
-  "$schema": "https://json-schema.org/schema",
+  "$schema": "http://json-schema.org/schema",
   "type": "object",
   "properties": {
     "source": {
@@ -332,6 +334,9 @@ These values are accessed on `options.source` and `options.destination`.
   }
 }
 ```
+
+도움말: `$schema` 값은 링크가 아니라 식별자이며, Angular CLI는 `http`를 사용하는 경우에만 이 값을 인식합니다.
+`https`를 사용하면 스키마를 로드할 때 오류가 발생하여 빌더 실행이 실패합니다.
 
 도움말: 간단한 예제이지만 스키마를 활용하면 강력한 유효성 검사를 수행할 수 있습니다.
 자세한 내용은 [JSON 스키마 웹사이트](https://json-schema.org)를 참고하세요.
