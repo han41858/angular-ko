@@ -144,7 +144,7 @@ export class ShippingMethodPicker {
   constructor() {
     this.changeShipping(2);
     this.changeShippingOptions();
-    console.log(this.selectedOption()); // {"id":2,"name":"Postal Service"}
+    console.log(this.selectedOption()); // {"id":2,"name":"Sea"}
   }
 
   shippingOptions = signal<ShippingMethod[]>([
@@ -170,8 +170,8 @@ export class ShippingMethodPicker {
   changeShippingOptions() {
     this.shippingOptions.set([
       {id: 0, name: 'Email'},
-      {id: 1, name: 'Sea'},
-      {id: 2, name: 'Postal Service'},
+      {id: 1, name: 'Postal Service'},
+      {id: 2, name: 'Sea'},
     ]);
   }
 }
@@ -203,7 +203,7 @@ export class ShippingMethodPicker {
   constructor() {
     this.changeShipping(2);
     this.changeShippingOptions();
-    console.log(this.selectedOption()); // {"id":2,"name":"Postal Service"}
+    console.log(this.selectedOption()); // {"id":2,"name":"Sea"}
   }
 
   shippingOptions = signal<ShippingMethod[]>([
@@ -229,8 +229,8 @@ export class ShippingMethodPicker {
   changeShippingOptions() {
     this.shippingOptions.set([
       {id: 0, name: 'Email'},
-      {id: 1, name: 'Sea'},
-      {id: 2, name: 'Postal Service'},
+      {id: 1, name: 'Postal Service'},
+      {id: 2, name: 'Sea'},
     ]);
   }
 }
