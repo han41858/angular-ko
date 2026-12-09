@@ -88,7 +88,7 @@ Angular는 CLI가 `ng build`, `ng test` 등의 명령어에서 사용하는 빌�
 
 <!--
 A builder resides in a "project" folder that is similar in structure to an Angular workspace, with global configuration files at the top level, and more specific configuration in a source folder with the code files that define the behavior.
-For example, your `myBuilder` folder could contain the following files.
+For example, your `my-builder` folder could contain the following files.
 
 | Files                    | Purpose                                                                                                   |
 | :----------------------- | :-------------------------------------------------------------------------------------------------------- |
@@ -104,7 +104,7 @@ Builders can be published to `npm`, see [Publishing your Library](tools/librarie
 
 빌더는 Angular 워크스페이스와 비슷한 구조의 "프로젝트" 폴더에 위치합니다.
 최상위에는 전역 설정 파일이 있고, 소스 폴더에는 구체적인 설정과 동작을 정의하는 코드 파일이 있습니다.
-예를 들어 `myBuilder` 폴더는 다음 파일을 포함할 수 있습니다.
+예를 들어 `my-builder` 폴더는 다음 파일을 포함할 수 있습니다.
 
 | 파일                     | 용도                                                                                                               |
 | :----------------------- | :----------------------------------------------------------------------------------------------------------------- |
@@ -523,6 +523,94 @@ project:target[:configuration]
 `@angular-devkit/architect`의 `targetFromTargetString()` 유틸리티 함수로 이 문자열을 객체로 파싱하세요.
 
 <!--
+## Building the builder
+-->
+
+<a id="building-the-builder"></a>
+
+## 빌더 빌드하기
+
+<!--
+The `implementation` in `builders.json` points to `./dist/my-builder.js`, so the TypeScript source has to be compiled to JavaScript before the builder can run.
+Install `typescript` and `@types/node` as development dependencies of the builder.
+
+```shell
+
+npm install --save-dev typescript @types/node
+
+```
+
+Then add a `tsconfig.json` that writes the output to `dist`, and that leaves out the test files.
+
+```json {header: "tsconfig.json"}
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}
+```
+
+Then compile the builder from its folder.
+
+```shell
+
+npx tsc
+
+```
+
+Compile the builder again after every change.
+If `dist/my-builder.js` doesn't exist, `ng run` fails with a `Cannot find module` error.
+-->
+
+`builders.json`의 `implementation`은 `./dist/my-builder.js`를 가리키므로 빌더를 실행하기 전에 TypeScript 소스를 JavaScript로 컴파일해야 합니다.
+빌더의 개발 의존성으로 `typescript`와 `@types/node`를 설치하세요.
+
+```shell
+
+npm install --save-dev typescript @types/node
+
+```
+
+그런 다음 컴파일 결과를 `dist`에 저장하고 테스트 파일은 제외하는 `tsconfig.json`을 추가하세요.
+
+```json {header: "tsconfig.json"}
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}
+```
+
+그런 다음 빌더 폴더에서 빌더를 컴파일하세요.
+
+```shell
+
+npx tsc
+
+```
+
+빌더를 변경할 때마다 다시 컴파일하세요.
+`dist/my-builder.js`가 없으면 `ng run`이 `Cannot find module` 오류와 함께 실패합니다.
+
+<!--
 ## Schedule and run
 -->
 
@@ -589,6 +677,8 @@ npm install @example/copy-file
 
 ```
 
+To try the builder without publishing it, see [Using an unpublished builder](#using-an-unpublished-builder).
+
 If you create a new project with `ng new builder-test`, the generated `angular.json` file looks something like this, with only default builder configurations.
 
 ```json {header: "angular.json"}
@@ -627,6 +717,8 @@ If you create a new project with `ng new builder-test`, the generated `angular.j
 npm install @example/copy-file
 
 ```
+
+빌더를 배포하지 않고 사용해 보려면 [배포하지 않은 빌더 사용하기](#using-an-unpublished-builder)를 참고하세요.
 
 `ng new builder-test`로 새 프로젝트를 만들면 기본 빌더 설정만 포함한 다음과 같은 `angular.json` 파일이 생성됩니다.
 
@@ -669,7 +761,7 @@ Add a new target that will run our builder to copy a file.
 This target tells the builder to copy the `package.json` file.
 
 - We will add a new target section to the `architect` object for our project
-- The target named `copy-package` uses our builder, which you published to `@example/copy-file`.
+- The target named `copy-package` uses our builder, `@example/copy-file:copy`. If the builder isn't published to npm, see [Using an unpublished builder](#using-an-unpublished-builder).
 - The options object provides default values for the two inputs that you defined.
   - `source` - The existing file you are copying.
   - `destination` - The path you want to copy to.
@@ -698,7 +790,7 @@ This target tells the builder to copy the `package.json` file.
 이 대상은 빌더에 `package.json` 파일을 복사하도록 지시합니다.
 
 - 프로젝트의 `architect` 객체에 새 대상 항목을 추가합니다.
-- `copy-package`라는 대상은 `@example/copy-file`로 배포한 빌더를 사용합니다.
+- `copy-package`라는 대상은 우리가 만든 빌더 `@example/copy-file:copy`를 사용합니다. 빌더를 npm에 배포하지 않았다면 [배포하지 않은 빌더 사용하기](#using-an-unpublished-builder)를 참고하세요.
 - 옵션 객체는 앞에서 정의한 두 입력의 기본값을 제공합니다.
   - `source` - 복사할 기존 파일입니다.
   - `destination` - 파일을 복사할 대상 경로입니다.
@@ -775,6 +867,108 @@ ng run builder-test:copy-package --destination=package-other.json
 
 이 명령어는 파일을 `package-copy.json` 대신 `package-other.json`으로 복사합니다.
 _source_ 옵션은 덮어쓰지 않았으므로 원본 파일은 기본값인 `package.json`을 그대로 사용합니다.
+
+<!--
+### Using an unpublished builder
+-->
+
+<a id="using-an-unpublished-builder"></a>
+
+### 배포하지 않은 빌더 사용하기
+
+<!--
+You don't have to publish a builder to try it.
+After [compiling it](#building-the-builder), you can use it from a local folder in one of the following ways.
+-->
+
+빌더를 사용해 보기 위해 반드시 배포할 필요는 없습니다.
+[빌더를 컴파일](#building-the-builder)한 뒤 다음 방법 중 하나로 로컬 폴더의 빌더를 사용할 수 있습니다.
+
+<!--
+#### Reference the folder of the builder
+-->
+
+<a id="reference-the-folder-of-the-builder"></a>
+
+#### 빌더 폴더 참조하기
+
+<!--
+Use a relative path (starting with `./` or `../`) from the workspace root to the folder that contains the builder's `package.json`, in place of the package name.
+For a builder in the `my-builder` folder, the target looks like this.
+
+```json {header: "angular.json"}
+{
+  "projects": {
+    "builder-test": {
+      "architect": {
+        "copy-package": {
+          "builder": "./my-builder:copy",
+          "options": {
+            "source": "package.json",
+            "destination": "package-copy.json"
+          }
+        }
+      }
+    }
+  }
+}
+```
+-->
+
+패키지 이름 대신 워크스페이스 루트에서 빌더의 `package.json`이 있는 폴더까지의 상대 경로(`./` 또는 `../`로 시작)를 사용하세요.
+`my-builder` 폴더에 있는 빌더의 대상 설정은 다음과 같습니다.
+
+```json {header: "angular.json"}
+{
+  "projects": {
+    "builder-test": {
+      "architect": {
+        "copy-package": {
+          "builder": "./my-builder:copy",
+          "options": {
+            "source": "package.json",
+            "destination": "package-copy.json"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+<!--
+#### Install the builder from its folder
+-->
+
+<a id="install-the-builder-from-its-folder"></a>
+
+#### 폴더에서 빌더 설치하기
+
+<!--
+Install it with `npm`, and refer to it by its package name as if it were published.
+
+```shell
+
+npm install --save-dev ./my-builder
+
+```
+
+The target then uses `"builder": "@example/copy-file:copy"`, as shown in [Adding a target](#adding-a-target).
+
+In both cases, run the builder with `ng run builder-test:copy-package`.
+-->
+
+`npm`으로 빌더를 설치하고 배포된 패키지처럼 패키지 이름으로 참조하세요.
+
+```shell
+
+npm install --save-dev ./my-builder
+
+```
+
+그러면 [대상 추가하기](#adding-a-target)에서 설명한 것처럼 대상에 `"builder": "@example/copy-file:copy"`를 사용합니다.
+
+두 방법 모두 `ng run builder-test:copy-package`로 빌더를 실행합니다.
 
 <!--
 ## Testing a builder
