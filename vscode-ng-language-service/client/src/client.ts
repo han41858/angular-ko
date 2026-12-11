@@ -27,6 +27,7 @@ import {
 import {NodeModule, resolve, Version} from '../../common/resolver';
 
 import {OpenJsDocLinkCommandId} from '../../common/initialize';
+import {AngularProjectCache} from './angular_project_cache';
 import {isInsideStringLiteral, isNotTypescriptOrSupportedDecoratorField} from './embedded_support';
 
 interface GetTcbResponse {
@@ -43,8 +44,8 @@ export class AngularLanguageClient implements vscode.Disposable {
   private readonly clientOptions: lsp.LanguageClientOptions;
   private readonly name = 'Angular Language Service';
   private readonly virtualDocumentContents = new Map<string, string>();
-  /** A map that indicates whether Angular could be found in the file's project. */
-  private readonly fileToIsInAngularProjectMap = new Map<string, boolean>();
+  /** Caches whether Angular could be found in a file's project and deduplicates in-flight lookups. */
+  private readonly isInAngularProjectCache = new AngularProjectCache();
 
   constructor(private readonly context: vscode.ExtensionContext) {
     this.disposables.push(
@@ -57,7 +58,7 @@ export class AngularLanguageClient implements vscode.Disposable {
 
     this.disposables.push(
       vscode.workspace.onDidChangeConfiguration(() => {
-        this.fileToIsInAngularProjectMap.clear();
+        this.isInAngularProjectCache.clear();
       }),
     );
 
@@ -110,6 +111,17 @@ export class AngularLanguageClient implements vscode.Disposable {
             return next(document, range, context, token);
           }
         },
+        provideCodeLenses: async (
+          document: vscode.TextDocument,
+          token: vscode.CancellationToken,
+          next: lsp.ProvideCodeLensesSignature,
+        ) => {
+          // Code lenses are only provided for external HTML template files.
+          if (document.languageId !== 'html' || !(await this.isInAngularProject(document))) {
+            return null;
+          }
+          return next(document, token);
+        },
         prepareRename: async (
           document: vscode.TextDocument,
           position: vscode.Position,
@@ -125,8 +137,8 @@ export class AngularLanguageClient implements vscode.Disposable {
           // https://github.com/microsoft/vscode/issues/115354) we disable renaming completely so we
           // can provide consistent expectations.
           if (
-            (await this.isInAngularProject(document)) &&
-            isInsideStringLiteral(document, position)
+            isInsideStringLiteral(document, position) &&
+            (await this.isInAngularProject(document))
           ) {
             return next(document, position, token);
           }
@@ -138,8 +150,8 @@ export class AngularLanguageClient implements vscode.Disposable {
           next: lsp.ProvideDefinitionSignature,
         ) => {
           if (
-            (await this.isInAngularProject(document)) &&
-            isNotTypescriptOrSupportedDecoratorField(document, position)
+            isNotTypescriptOrSupportedDecoratorField(document, position) &&
+            (await this.isInAngularProject(document))
           ) {
             return next(document, position, token);
           }
@@ -151,8 +163,8 @@ export class AngularLanguageClient implements vscode.Disposable {
           next,
         ) => {
           if (
-            (await this.isInAngularProject(document)) &&
-            isNotTypescriptOrSupportedDecoratorField(document, position)
+            isNotTypescriptOrSupportedDecoratorField(document, position) &&
+            (await this.isInAngularProject(document))
           ) {
             return next(document, position, token);
           }
@@ -164,8 +176,8 @@ export class AngularLanguageClient implements vscode.Disposable {
           next: lsp.ProvideHoverSignature,
         ) => {
           if (
-            !(await this.isInAngularProject(document)) ||
-            !isNotTypescriptOrSupportedDecoratorField(document, position)
+            !isNotTypescriptOrSupportedDecoratorField(document, position) ||
+            !(await this.isInAngularProject(document))
           ) {
             return;
           }
@@ -198,8 +210,8 @@ export class AngularLanguageClient implements vscode.Disposable {
           next: lsp.ProvideSignatureHelpSignature,
         ) => {
           if (
-            (await this.isInAngularProject(document)) &&
-            isNotTypescriptOrSupportedDecoratorField(document, position)
+            isNotTypescriptOrSupportedDecoratorField(document, position) &&
+            (await this.isInAngularProject(document))
           ) {
             return next(document, position, context, token);
           }
@@ -213,8 +225,8 @@ export class AngularLanguageClient implements vscode.Disposable {
         ) => {
           // If not in inline template, do not perform request forwarding
           if (
-            !(await this.isInAngularProject(document)) ||
-            !isNotTypescriptOrSupportedDecoratorField(document, position)
+            !isNotTypescriptOrSupportedDecoratorField(document, position) ||
+            !(await this.isInAngularProject(document))
           ) {
             return;
           }
@@ -263,6 +275,21 @@ export class AngularLanguageClient implements vscode.Disposable {
           }
           return next(document, context, token);
         },
+        provideSelectionRanges: async (
+          document: vscode.TextDocument,
+          positions: readonly vscode.Position[],
+          token: vscode.CancellationToken,
+          next: lsp.ProvideSelectionRangeSignature,
+        ) => {
+          if (
+            positions.length > 0 &&
+            positions.every((p) => isNotTypescriptOrSupportedDecoratorField(document, p)) &&
+            (await this.isInAngularProject(document))
+          ) {
+            return next(document, positions, token);
+          }
+          return null;
+        },
         provideLinkedEditingRange: async (
           document: vscode.TextDocument,
           position: vscode.Position,
@@ -270,8 +297,8 @@ export class AngularLanguageClient implements vscode.Disposable {
           next: lsp.ProvideLinkedEditingRangeSignature,
         ) => {
           if (
-            (await this.isInAngularProject(document)) &&
-            isNotTypescriptOrSupportedDecoratorField(document, position)
+            isNotTypescriptOrSupportedDecoratorField(document, position) &&
+            (await this.isInAngularProject(document))
           ) {
             return next(document, position, token);
           }
@@ -282,14 +309,14 @@ export class AngularLanguageClient implements vscode.Disposable {
           token: vscode.CancellationToken,
           next,
         ) => {
-          if (!(await this.isInAngularProject(document))) {
-            return null;
-          }
-
           if (
             document.languageId === 'typescript' &&
             !document.getText().includes('@angular/core')
           ) {
+            return null;
+          }
+
+          if (!(await this.isInAngularProject(document))) {
             return null;
           }
 
@@ -313,31 +340,16 @@ export class AngularLanguageClient implements vscode.Disposable {
     }
   }
 
-  private async isInAngularProject(doc: vscode.TextDocument): Promise<boolean> {
-    if (this.client === null) {
-      return false;
+  private isInAngularProject(doc: vscode.TextDocument): Promise<boolean> {
+    const client = this.client;
+    if (client === null) {
+      return Promise.resolve(false);
     }
-    const uri = doc.uri.toString();
-    if (this.fileToIsInAngularProjectMap.has(uri)) {
-      return this.fileToIsInAngularProjectMap.get(uri)!;
-    }
-
-    try {
-      const response = await this.client.sendRequest(IsInAngularProject, {
-        textDocument: this.client.code2ProtocolConverter.asTextDocumentIdentifier(doc),
-      });
-      if (response == null) {
-        // If the response indicates the answer can't be determined at the moment, return `false`
-        // but do not cache the result so we can try to get the real answer on follow-up requests.
-        return false;
-      }
-      if (response) {
-        this.fileToIsInAngularProjectMap.set(uri, true);
-      }
-      return response;
-    } catch {
-      return false;
-    }
+    return this.isInAngularProjectCache.getOrQuery(doc.uri.toString(), () =>
+      client.sendRequest(IsInAngularProject, {
+        textDocument: client.code2ProtocolConverter.asTextDocumentIdentifier(doc),
+      }),
+    );
   }
 
   private createVirtualHtmlDoc(document: vscode.TextDocument): vscode.Uri {
@@ -417,7 +429,7 @@ export class AngularLanguageClient implements vscode.Disposable {
     // handlers.
     this.sessionDisposables.push(
       registerNotificationHandlers(this.client, () => {
-        this.fileToIsInAngularProjectMap.clear();
+        this.isInAngularProjectCache.clear();
       }),
     );
   }
@@ -537,7 +549,7 @@ export class AngularLanguageClient implements vscode.Disposable {
     this.outputChannel.clear();
     this.disposeSessionDisposables();
     this.client = null;
-    this.fileToIsInAngularProjectMap.clear();
+    this.isInAngularProjectCache.clear();
     this.virtualDocumentContents.clear();
   }
 
