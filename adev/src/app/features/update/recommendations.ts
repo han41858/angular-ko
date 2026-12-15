@@ -3113,6 +3113,15 @@ export const RECOMMENDATIONS: Step[] = [
       '이제 라우팅 규칙 설정을 더욱 엄격하게 검증합니다. `redirectTo`와 `canMatch` 보호 기능을 함께 사용하는 라우팅 규칙은 오류를 발생시킵니다. 기본적으로 이 두 프로퍼티는 함께 사용할 수 없기 때문입니다.',
   },
   {
+    possibleIn: 2000,
+    necessaryAsOf: 2000,
+    level: ApplicationComplexity.Advanced,
+    step: '20.0.0_bind_plain_urls_to_unsanitized_media_attributes',
+    // Original: Angular no longer sanitizes some URL bindings that cannot execute scripts, such as `<source [src]>`, `<audio [src]>`, `<track [src]>`, `<input [src]>` and `<video [poster]>`. `<img [src]>` and `<video [src]>` are not affected. Values created with `bypassSecurityTrustUrl` or `bypassSecurityTrustResourceUrl`, including the ones returned by a pipe, are no longer unwrapped for these bindings and are rendered as a `SafeValue must use [property]=binding` string. `null` and `undefined` are also no longer converted to an empty string. Bind a plain string URL instead.
+    action:
+      'Angular는 더 이상 `<source [src]>`, `<audio [src]>`, `<track [src]>`, `<input [src]>`, `<video [poster]>`처럼 스크립트를 실행할 수 없는 일부 URL 바인딩을 정제하지 않습니다. `<img [src]>`와 `<video [src]>`에는 영향이 없습니다. 파이프가 반환하는 값을 포함해 `bypassSecurityTrustUrl` 또는 `bypassSecurityTrustResourceUrl`로 생성한 값은 이러한 바인딩에서 더 이상 내부 값이 추출되지 않으며, `SafeValue must use [property]=binding` 문자열로 렌더링됩니다. `null`과 `undefined`도 더 이상 빈 문자열로 변환되지 않습니다. 대신 일반 URL 문자열을 바인딩하세요.',
+  },
+  {
     // Original: In the application's project directory, run `ng update @angular/core@21 @angular/cli@21` to update your application to Angular v21.
     action:
       '애플리케이션의 프로젝트 디렉터리에서 `ng update @angular/core@21 @angular/cli@21`을 실행하여 애플리케이션을 Angular v21로 업데이트하세요.',
