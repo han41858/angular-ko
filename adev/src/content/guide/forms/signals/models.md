@@ -139,7 +139,7 @@ const userModel = signal<UserFormModel>({
 });
 ```
 
-IMPORTANT: Class instances, `Map`, and `Set` are **not supported in the structural layer**, even though TypeScript will accept them. Signal Forms does not validate the model shape at runtime, so the framework accepts these values without throwing, then produces incorrect behavior in different ways depending on shape:
+IMPORTANT: Class instances, `Map`, and `Set` are **not supported in the structural layer**, even though TypeScript will accept them. Signal Forms does not validate the model shape at runtime, so the framework accepts these values without throwing, then produces incorrect behavior in different ways depending on shape. See the bullet list below for a brief explanation.
 
 - **Class instances** lose their prototype on the first write because Signal Forms shallow-copies parent objects on update. Methods, getters, and `instanceof` checks are gone afterward.
 - **Non-extensible or frozen objects inside arrays** throw when Signal Forms assigns a tracking symbol to preserve item identity across reorders.
@@ -172,7 +172,7 @@ const userModel = signal<UserFormModel>({
 });
 ```
 
-중요: TypeScript에서 허용하더라도 클래스 인스턴스, `Map`, `Set`은 **구조 계층에서 지원하지 않습니다**. 시그널 폼은 실행 시점에 모델 구조를 검증하지 않으므로 이런 값을 예외 없이 받아들인 뒤, 구조에 따라 잘못 동작할 수 있습니다:
+중요: TypeScript에서 허용하더라도 클래스 인스턴스, `Map`, `Set`은 **구조 계층에서 지원하지 않습니다**. 시그널 폼은 실행 시점에 모델 구조를 검증하지 않으므로 이런 값을 예외 없이 받아들인 뒤, 구조에 따라 잘못 동작할 수 있습니다. 아래 목록에서 각 경우를 간략히 설명합니다.
 
 - **클래스 인스턴스**는 첫 쓰기 시 부모 객체를 얕게 복사하면서 프로토타입을 잃습니다. 이후 메서드, 게터, `instanceof` 검사가 유지되지 않습니다.
 - **배열 안의 확장 불가능하거나 동결된 객체**에는 재정렬 시 항목 식별을 유지하기 위한 추적 심볼을 할당할 수 없어 예외가 발생합니다.
@@ -293,7 +293,7 @@ const userModel = signal<UserData>({
 });
 ```
 
-HELPFUL: Native text controls like `<input type=text>` and `<textarea>` don't support `null`, use `''` to represent an empty value.
+HELPFUL: Native text controls like `<input type="text">` and `<textarea>` don't support `null`, use `''` to represent an empty value.
 
 Fields set to `undefined` are excluded from the field tree. A model with `{value: undefined}` behaves identically to `{}` - accessing the field returns `undefined` rather than a `FieldTree`.
 -->
@@ -334,7 +334,7 @@ const userModel = signal<UserData>({
 });
 ```
 
-참고: `<input type=text>`나 `<textarea>`는 `null` 값을 지원하지 않습니다. 빈 값으로 `''`을 사용하세요.
+참고: `<input type="text">`나 `<textarea>`는 `null` 값을 지원하지 않습니다. 빈 값으로 `''`을 사용하세요.
 
 필드 기본값으로 `undefined`를 지정하면 해당 필드는 필드 트리에서 제외됩니다.
 그래서 `{value: undefined}`라는 모델을 사용하면 `{}`와 동일한 필드 트리가 구성되기 때문에, 의도한 프로퍼티에 접근해도 `FieldTree` 대신 `undefined`를 반환합니다.
@@ -425,7 +425,7 @@ export class LoginComponent {
 
 Field state provides reactive signals for each field's value, making it suitable for displaying field-specific information or creating derived state.
 
-TIP: Field state includes many more signals beyond `value()`, such as validation state (e.g., valid, invalid, errors), interaction tracking (e.g., touched, dirty), and visibility (e.g., hidden, disabled).
+TIP: Field state includes many more signals beyond `value()`, such as validation state (e.g., valid, invalid, errors), interaction tracking (e.g., touched, dirty), and availability (e.g., hidden, disabled).
 -->
 
 필드 트리의 개별 필드는 함수입니다.
@@ -452,7 +452,7 @@ export class LoginComponent {
 
 필드 상태 객체는 개별 필드의 값을 시그널로 전달하기 때문에, 필드별 정보를 표시하거나 다른 시그널로 연동할 때 활용하면 좋습니다.
 
-참고: 필드 상태 객체는 `value()` 외에도 `valid`, `invalid`, `errors`, `touched`, `dirty`, `hidden`, `disabled` 등 다양한 상태를 담고 있습니다.
+참고: 필드 상태 객체는 `value()` 외에도 유효성 검사 상태(`valid`, `invalid`, `errors`), 사용자 상호작용 상태(`touched`, `dirty`), 가용성 상태(`hidden`, `disabled`) 등 다양한 상태를 담고 있습니다.
 
 <!--
 See the [Field State Management guide](guide/forms/signals/field-state-management) for complete coverage.
