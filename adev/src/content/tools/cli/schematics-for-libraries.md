@@ -185,6 +185,12 @@ To tell the library how to build the schematics, add a `tsconfig.schematics.json
    | `rootDir` | Specifies that your `schematics` folder contains the input files to be compiled.                                 |
    | `outDir`  | Maps to the library's output folder. By default, this is the `dist/my-lib` folder at the root of your workspace. |
 
+1. Add a `package.json` file to the `schematics` folder to mark your schematics as CommonJS.
+   The `ng build` command outputs your library as ES modules (`"type": "module"` in `dist/my-lib/package.json`).
+   Without this file, Node.js loads your compiled schematics as ES modules too.
+
+   <docs-code header="projects/my-lib/schematics/package.json (Module Format)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/package.json"/>
+
 1. To make sure your schematics source files get compiled into the library bundle, add the following scripts to the `package.json` file in your library project's root folder \(`projects/my-lib`\).
 
    <docs-code header="projects/my-lib/package.json (Build Scripts)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/package.json"/>
@@ -211,6 +217,12 @@ Angular 워크스페이스에 `my-lib`라는 라이브러리 프로젝트가 있
    | :-------- | :-------------------------------------------------------------------------------------------- |
    | `rootDir` | 컴파일할 입력 파일이 `schematics` 폴더에 있음을 지정합니다.                                   |
    | `outDir`  | 라이브러리의 출력 폴더에 대응합니다. 기본값은 워크스페이스 최상위의 `dist/my-lib` 폴더입니다. |
+
+1. 스키매틱을 CommonJS 형식으로 지정하려면 `schematics` 폴더에 `package.json` 파일을 추가하세요.
+   `ng build` 명령어는 라이브러리를 ES 모듈로 출력합니다(`dist/my-lib/package.json`의 `"type": "module"`).
+   이 파일이 없으면 Node.js는 컴파일된 스키매틱도 ES 모듈로 로드합니다.
+
+   <docs-code header="projects/my-lib/schematics/package.json (모듈 형식)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/package.json"/>
 
 1. 스키매틱 소스 파일이 컴파일되어 라이브러리 번들에 포함되도록 라이브러리 프로젝트의 최상위 폴더(`projects/my-lib`)에 있는 `package.json` 파일에 다음 스크립트를 추가합니다.
 
@@ -344,7 +356,7 @@ Schematic templates support special syntax to execute code and variable substitu
 
    ```ts {header: "projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template (Schematic Template)"}
 
-   import { Service } from '@angular/core';
+   import { Service, inject } from '@angular/core';
    import { HttpClient } from '@angular/common/http';
 
    @Service()
@@ -368,7 +380,7 @@ Schematic templates support special syntax to execute code and variable substitu
 
    ```ts {header: "projects/my-lib/schematics/my-service/files/__name@dasherize__.service.ts.template (Schematic Template)"}
 
-   import { Service } from '@angular/core';
+   import { Service, inject } from '@angular/core';
    import { HttpClient } from '@angular/common/http';
 
    @Service()
@@ -485,8 +497,6 @@ The `Tree` methods give you access to the complete file tree in your workspace, 
 
    <docs-code header="projects/my-lib/schematics/my-service/index.ts (Schema Import)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="workspace"/>
 
-   Be sure to check that the context exists and throw the appropriate error.
-
 1. Now that you have the project name, use it to retrieve the project-specific configuration information.
 
    <docs-code header="projects/my-lib/schematics/my-service/index.ts (Project)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="project-info"/>
@@ -506,8 +516,6 @@ The `Tree` methods give you access to the complete file tree in your workspace, 
    팩토리 함수에 다음 코드를 추가하세요.
 
    <docs-code header="projects/my-lib/schematics/my-service/index.ts (스키마 가져오기)" path="adev/src/content/examples/schematics-for-libraries/projects/my-lib/schematics/my-service/index.ts" region="workspace"/>
-
-   컨텍스트가 존재하는지 반드시 확인하고 적절한 오류를 발생시키세요.
 
 1. 프로젝트 이름을 확인했으므로 이를 사용해서 프로젝트별 설정 정보를 가져옵니다.
 

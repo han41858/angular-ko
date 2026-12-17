@@ -298,10 +298,7 @@ In the `package.json` file, add a `builders` key that tells the Architect tool w
   "name": "@example/copy-file",
   "version": "1.0.0",
   "description": "Builder for copying files",
-  "builders": "builders.json",
-  "dependencies": {
-    "@angular/build": "^21.2.0"
-  }
+  "builders": "builders.json"
 }
 ```
 
@@ -364,10 +361,7 @@ These values are accessed on `options.source` and `options.destination`.
   "name": "@example/copy-file",
   "version": "1.0.0",
   "description": "Builder for copying files",
-  "builders": "builders.json",
-  "dependencies": {
-    "@angular/build": "^21.2.0"
-  }
+  "builders": "builders.json"
 }
 ```
 
@@ -532,10 +526,11 @@ project:target[:configuration]
 
 <!--
 The `implementation` in `builders.json` points to `./dist/my-builder.js`, so the TypeScript source has to be compiled to JavaScript before the builder can run.
-Install `typescript` and `@types/node` as development dependencies of the builder.
+Install `@angular-devkit/architect` and `@angular-devkit/core`, which the builder imports, as dependencies of the builder, and `typescript` and `@types/node` as development dependencies.
 
 ```shell
 
+npm install @angular-devkit/architect @angular-devkit/core
 npm install --save-dev typescript @types/node
 
 ```
@@ -572,10 +567,11 @@ If `dist/my-builder.js` doesn't exist, `ng run` fails with a `Cannot find module
 -->
 
 `builders.json`의 `implementation`은 `./dist/my-builder.js`를 가리키므로 빌더를 실행하기 전에 TypeScript 소스를 JavaScript로 컴파일해야 합니다.
-빌더의 개발 의존성으로 `typescript`와 `@types/node`를 설치하세요.
+빌더에서 불러오는 `@angular-devkit/architect`와 `@angular-devkit/core`를 빌더의 의존성으로 설치하고, `typescript`와 `@types/node`는 개발 의존성으로 설치하세요.
 
 ```shell
 
+npm install @angular-devkit/architect @angular-devkit/core
 npm install --save-dev typescript @types/node
 
 ```

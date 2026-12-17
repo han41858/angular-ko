@@ -28,7 +28,7 @@ The form model represents the raw user input as it appears in the UI. For instan
 ```ts
 interface AppointmentFormModel {
   name: string; // Appointment owner's name
-  date: Date; // Appointment date (carries only date information, time component is unused)
+  date: Date | null; // Appointment date (carries only date information, time component is unused)
   time: string; // Selected time as a string
 }
 
@@ -51,7 +51,7 @@ Forms should use a form model tailored to the input experience, rather than simp
 ```ts
 interface AppointmentFormModel {
   name: string; // 예약자의 이름
-  date: Date; // 예약일자 (날짜만 사용하며 시각은 사용하지 않습니다)
+  date: Date | null; // 예약일자 (날짜만 사용하며 시각은 사용하지 않습니다)
   time: string; // 문자열 형식의 시각
 }
 
@@ -245,12 +245,12 @@ Properties on your form model should match the data types expected by your UI co
 
 For example, consider a beverage order form with a `size` field (6, 12, or 24 pack) and a `quantity` field. The UI uses a dropdown (`<select>`) for size and a number input (`<input type="number">`) for quantity.
 
-Although the size options look numeric, `<select>` elements work with string values, so `size` should be modeled as a string. An `<input type="number">` on the other hand, does work with numbers, so `quantity` can be modeled as a number.
+Although the size options look numeric, `<select>` elements work with string values, so `size` should be modeled as a string. An `<input type="number">` on the other hand, does work with numbers, so `quantity` can be modeled as a number. Clearing a number input sets the value to `null`, so include `null` in the type.
 
 ```ts {prefer, header: 'Appropriate data types for the bound UI controls'}
 interface BeverageOrderFormModel {
   size: string; // Bound to: <select> (option values: "6", "12", "24")
-  quantity: number; // Bound to: <input type="number">
+  quantity: number | null; // Bound to: <input type="number">
 }
 ```
 -->
@@ -262,11 +262,12 @@ interface BeverageOrderFormModel {
 
 `size` 필드가 숫자처럼 보이더라도, `<select>` 엘리먼트는 문자열로 동작하기 때문에 `size` 는 문자열로 모델링해야 합니다.
 반면에 `<input type="number">`는 숫자로 동작하기 때문에 `quantity`는 숫자로 모델링할 수 있습니다.
+숫자 입력 필드의 값을 지우면 `null`이 되므로 타입에 `null`을 포함하세요.
 
 ```ts {prefer, header: 'UI 컨트롤과 어울리는 데이터 타입을 사용하세요'}
 interface BeverageOrderFormModel {
   size: string; // <select> (option values: "6", "12", "24")와 바인딩됩니다
-  quantity: number; // <input type="number">와 바인딩됩니다
+  quantity: number | null; // <input type="number">와 바인딩됩니다
 }
 ```
 

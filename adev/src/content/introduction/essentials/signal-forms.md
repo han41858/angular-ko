@@ -272,7 +272,7 @@ Text inputs work with various `type` attributes and textareas:
 #### 숫자
 
 <!--
-Number inputs automatically convert between strings and numbers:
+Number inputs automatically convert between strings and numbers. Clearing the input sets the value to `null`, so use `number | null` for the field's type:
 
 ```html
 <!- Number - automatically converts to number type ->
@@ -280,7 +280,8 @@ Number inputs automatically convert between strings and numbers:
 ```
 -->
 
-숫자 입력 필드에 바인딩하면 문자열 타입과 숫자 타입을 자동으로 변환합니다:
+숫자 입력 필드에 바인딩하면 문자열 타입과 숫자 타입을 자동으로 변환합니다.
+입력값을 지우면 `null`이 되므로 필드 타입으로 `number | null`을 사용하세요:
 
 ```html
 <!-- 숫자 - 숫자 타입으로 자동 변환합니다. -->
@@ -296,7 +297,7 @@ Number inputs automatically convert between strings and numbers:
 #### 날짜, 시각
 
 <!--
-Date inputs store values as `YYYY-MM-DD` strings, and time inputs use `HH:mm` format:
+When the field's value is a string, date inputs use the `YYYY-MM-DD` format and time inputs use the `HH:mm` format:
 
 ```html
 <!- Date and time - stores as ISO format strings ->
@@ -304,14 +305,10 @@ Date inputs store values as `YYYY-MM-DD` strings, and time inputs use `HH:mm` fo
 <input type="time" [formField]="form.eventTime" />
 ```
 
-If you need to convert date strings to Date objects, you can do so by passing the field value into `Date()`:
-
-```ts
-const dateObject = new Date(form.eventDate().value());
-```
+To work with `Date` objects instead, use `Date | null` for the field's type. Date and time inputs then read and write `Date` objects directly, and clearing the input sets the value to `null`.
 -->
 
-날짜 입력 필드는 `YYYY-MM-DD` 문자열 타입으로 값을 저장하며, 시각 입력 필드는 `HH:mm` 형식으로 값을 저장합니다:
+필드 값이 문자열이면 날짜 입력 필드는 `YYYY-MM-DD` 형식을, 시각 입력 필드는 `HH:mm` 형식을 사용합니다:
 
 ```html
 <!-- 날짜, 시각 - ISO 문자열 형식으로 값을 저장합니다. -->
@@ -319,11 +316,8 @@ const dateObject = new Date(form.eventDate().value());
 <input type="time" [formField]="form.eventTime" />
 ```
 
-문자열 타입 날짜를 Date 객체로 변환하려면 `Date()` 생성자를 활용하면 됩니다:
-
-```ts
-const dateObject = new Date(form.eventDate().value());
-```
+대신 `Date` 객체를 사용하려면 필드 타입으로 `Date | null`을 사용하세요.
+그러면 날짜와 시각 입력 필드는 `Date` 객체를 직접 읽고 쓰며, 입력값을 지우면 `null`이 됩니다.
 
 <!--
 #### Multiline text
