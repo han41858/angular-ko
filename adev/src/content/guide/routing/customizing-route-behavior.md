@@ -588,6 +588,14 @@ IMPORTANT: Inherited route [resources](guide/routing/data-fetching-with-resource
 중요: 상위 라우팅 규칙의 [리소스](guide/routing/data-fetching-with-resources#resource-inheritance)를 상속받는 경우, 커스텀 `RouteReuseStrategy`에서 해당 규칙만 분리하고 리소스를 제공하는 상위 규칙을 함께 분리하지 않으면 이 리소스는 동작하지 않습니다.
 
 <!--
+IMPORTANT: A detached route keeps its original component injector. If a strategy detaches a route without also detaching an ancestor whose component `providers` it depends on, the reattached component keeps using the services of the destroyed ancestor instead of the recreated one. To avoid this, detach the common ancestor or provide the shared services at the route or environment level.
+-->
+
+중요: 분리된 라우팅 규칙은 기존 컴포넌트 인젝터를 유지합니다.
+라우팅 규칙을 분리할 때 해당 규칙이 의존하는 컴포넌트 `providers`를 제공하는 상위 규칙을 함께 분리하지 않으면, 다시 연결된 컴포넌트는 새로 생성된 상위 컴포넌트가 아니라 이미 종료된 상위 컴포넌트의 서비스를 계속 사용합니다.
+이를 방지하려면 공통 상위 라우팅 규칙을 분리하거나 공유 서비스를 라우팅 규칙 또는 환경 수준에서 제공하세요.
+
+<!--
 ### Manually destroying detached route handles
 -->
 

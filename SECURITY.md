@@ -1,9 +1,12 @@
 <!--
-Angular is part of Google [Open Source Software Vulnerability Reward Program](https://bughunters.google.com/about/rules/6521337925468160/google-open-source-software-vulnerability-reward-program-rules). For vulnerabilities in Angular, please submit your report [here](https://bughunters.google.com/report).
+To report a security vulnerability in Angular, please use [GitHub Private Vulnerability Reporting](https://github.com/angular/angular/security/advisories/new) so we can coordinate fixes and advisories before public disclosure.
+
+Google's [Open Source Software Vulnerability Reward Program](https://bughunters.google.com/about/rules/open-source/google-open-source-software-vulnerability-reward-program-rules) is currently paused for product vulnerabilities, though supply chain vulnerability reports can still be submitted [here](https://bughunters.google.com/report).
 -->
 
-Angular는 Google [오픈 소스 소프트웨어 취약점 보상 프로그램](https://bughunters.google.com/about/rules/6521337925468160/google-open-source-software-vulnerability-reward-program-rules)에 참여합니다.
-Angular의 취약점은 [여기](https://bughunters.google.com/report)에 신고해 주세요.
+Angular의 보안 취약점은 [GitHub 비공개 취약점 신고](https://github.com/angular/angular/security/advisories/new)를 이용해 주세요. 이를 통해 공개 전에 수정과 보안 권고를 조율할 수 있습니다.
+
+Google [오픈 소스 소프트웨어 취약점 보상 프로그램](https://bughunters.google.com/about/rules/open-source/google-open-source-software-vulnerability-reward-program-rules)은 현재 제품 취약점에 대해 일시 중단된 상태이지만, 공급망 취약점은 여전히 [여기](https://bughunters.google.com/report)에 신고할 수 있습니다.
 
 <!--
 For more information, check out [Angular's security policy](https://angular.dev/best-practices/security).
