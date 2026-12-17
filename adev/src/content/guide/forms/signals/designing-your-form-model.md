@@ -419,6 +419,8 @@ createAccountForm = form<CreateAccountFormModel>(
 
 이렇게 구현하면, `CreateAccountFormModel`의 모든 필드가 존재하기 때문에 템플릿에서 `[formField]` 디렉티브를 사용해서 입력 필드와 바인딩할 수 있습니다.
 
+<!-- prettier-ignore -->
+
 ```html
 First: <input [formField]="createAccountForm.name.first" />
 Last: <input [formField]="createAccountForm.name.last" />
@@ -525,6 +527,8 @@ This illustrates another problem with form models that have a dynamic structure:
 사용자가 어떤 값을 입력하느냐에 따라 조건부로 폼이 구성되는 경우도 있습니다.
 결제 옵션을 다양하게 선택하는 폼을 생각해 봅시다.
 이 폼에 해당되는 화면을 구상해 봅시다.
+
+<!-- prettier-ignore -->
 
 ```html
 Name: <input type="text" />
