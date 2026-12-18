@@ -7,6 +7,7 @@
  */
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Directive,
   forwardRef,
@@ -170,6 +171,78 @@ describe('ControlValueAccessor', () => {
 
     expect(fixture.componentInstance.f().value()).toBe('typing');
     expect(control.writeCount).toBe(1); // Should still be 1 (No write-back!)
+  });
+
+  it('should write to the CVA when an object model is set back to its previous value', async () => {
+    @Component({
+      imports: [CustomControl, FormField],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `<custom-control [formField]="f.name" />`,
+    })
+    class TestCmp {
+      readonly model = signal({name: 'foo'});
+      readonly f = form(this.model);
+      readonly control = viewChild.required(CustomControl);
+    }
+
+    const fixture = TestBed.createComponent(TestCmp);
+    await fixture.whenStable();
+    const control = fixture.componentInstance.control();
+
+    // Mark dirty beforehand and invoke onChange outside a template listener so OnPush/zoneless CD
+    // relies on signal notifications rather than template event marking or dirty state transitions.
+    fixture.componentInstance.f.name().markAsDirty();
+    await fixture.whenStable();
+
+    control.onInput('bar');
+    expect(control.value).toBe('bar');
+    fixture.componentInstance.model.set({name: 'foo'});
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.f.name().value()).toBe('foo');
+    expect(control.value).toBe('foo');
+  });
+
+  it('should not infinite-loop when writeValue synchronously emits onChange with a structurally equal copy', async () => {
+    @Component({
+      selector: 'echo-cva',
+      template: '',
+      providers: [{provide: NG_VALUE_ACCESSOR, useExisting: EchoCva, multi: true}],
+    })
+    class EchoCva implements ControlValueAccessor {
+      writeCount = 0;
+      private onChangeFn?: (value: readonly string[]) => void;
+
+      writeValue(value: readonly string[]): void {
+        this.writeCount++;
+        // Mimic CVAs that synchronously re-emit a cloned/normalized value from writeValue.
+        this.onChangeFn?.([...value]);
+      }
+
+      registerOnChange(fn: (value: readonly string[]) => void): void {
+        this.onChangeFn = fn;
+      }
+
+      registerOnTouched(): void {}
+    }
+
+    @Component({
+      imports: [EchoCva, FormField],
+      template: `<echo-cva [formField]="f" />`,
+    })
+    class TestCmp {
+      readonly model = signal<readonly string[]>(['a', 'b'], {
+        equal: (a, b) => a.length === b.length && a.every((v, i) => v === b[i]),
+      });
+      readonly f = form(this.model);
+      readonly control = viewChild.required(EchoCva);
+    }
+
+    const fixture = TestBed.createComponent(TestCmp);
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.control().writeCount).toBe(1);
+    expect(fixture.componentInstance.f().value()).toEqual(['a', 'b']);
   });
 
   it('propagates parse errors from legacy NG_VALIDATORS to field', () => {

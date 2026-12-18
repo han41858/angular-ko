@@ -9,6 +9,7 @@
 import {
   computed,
   linkedSignal,
+  signal,
   type Signal,
   untracked,
   type WritableSignal,
@@ -53,8 +54,9 @@ import {
 import {FieldSubmitState} from './submit';
 import {ValidationState} from './validation';
 
-export interface ControlValueSignal<T> extends WritableSignal<T> {
-  rawSet(value: T): void;
+interface PendingSync {
+  readonly controller: AbortController;
+  readonly value: unknown;
 }
 
 /**
@@ -77,7 +79,7 @@ export class FieldNode implements FieldState<unknown> {
   readonly nodeState: FieldNodeState;
   readonly submitState: FieldSubmitState;
   readonly fieldAdapter: FieldAdapter;
-  readonly controlValue: ControlValueSignal<unknown>;
+  readonly controlValue: WritableSignal<unknown>;
 
   private _context: FieldContext<unknown> | undefined = undefined;
   get context(): FieldContext<unknown> {
@@ -137,19 +139,55 @@ export class FieldNode implements FieldState<unknown> {
   }
 
   /**
-   * The `AbortController` for the currently debounced sync, or `undefined` if there is none.
+   * Whether a debounced sync is currently in flight.
    *
-   * This is used to cancel a pending debounced sync when {@link setControlValue} is called again
-   * before the pending debounced sync resolves. It will also cancel any pending debounced sync
-   * automatically when recomputed due to `value` being set directly from others sources.
+   * Gates reading {@link _pendingSync} inside {@link controlValue} so non-debounced fields never
+   * allocate `_pendingSync` or subscribe it to `this.value`.
    */
-  private readonly pendingSync: WritableSignal<AbortController | undefined> = linkedSignal({
-    source: () => this.value(),
-    computation: (_source, previous) => {
-      previous?.value?.abort();
+  private readonly hasPendingSync = signal(false);
+
+  /**
+   * Lazily initialized linked signal holding the active debounced sync (its `AbortController` and
+   * buffered value), or `undefined` if there is none.
+   *
+   * This is used to buffer unsynced control values while a debounce is in flight and to cancel a
+   * pending debounced sync when {@link controlValue} is set again before it resolves. It also
+   * cancels and clears any pending debounced sync automatically when `value` changes from another
+   * source.
+   */
+  private _pendingSync: WritableSignal<PendingSync | undefined> | undefined;
+
+  private getPendingSync(): WritableSignal<PendingSync | undefined> {
+    return (this._pendingSync ??= linkedSignal({
+      source: () => this.value(),
+      computation: (_source, previous) => {
+        previous?.value?.controller.abort();
+        return undefined;
+      },
+    }));
+  }
+
+  /**
+   * Clears any in-flight {@link _pendingSync} state, optionally aborting its controller afterwards
+   * so synchronous `'abort'` listeners cannot have re-entrant updates clobbered.
+   */
+  private clearPendingSync(abort: boolean): PendingSync | undefined {
+    if (!untracked(this.hasPendingSync)) {
       return undefined;
-    },
-  });
+    }
+    if (untracked(this.structure.isOrphaned)) {
+      this.hasPendingSync.set(false);
+      return undefined;
+    }
+    const pendingSync = this._pendingSync!;
+    const pending = untracked(pendingSync);
+    pendingSync.set(undefined);
+    this.hasPendingSync.set(false);
+    if (abort && pending) {
+      pending.controller.abort();
+    }
+    return pending;
+  }
 
   get fieldTree(): FieldTree<unknown> {
     return this.fieldProxy;
@@ -334,17 +372,11 @@ export class FieldNode implements FieldState<unknown> {
   }
 
   private _reset(value?: unknown) {
-    this.pendingSync()?.abort();
+    this.clearPendingSync(/* abort */ true);
 
     if (value !== undefined) {
       this.value.set(value);
     }
-
-    // controlValue is a linkedSignal that only auto-resets when value *changes*.
-    // When the reset value equals the current value (or no value was passed),
-    // controlValue retains the typed text. Force it to match value by setting
-    // directly via the raw interface, which doesn't trigger a sync.
-    this.controlValue.rawSet(this.value());
 
     this.nodeState.markAsUntouched();
     this.nodeState.markAsPristine();
@@ -381,80 +413,112 @@ export class FieldNode implements FieldState<unknown> {
   }
 
   /**
-   * Creates a linked signal that initiates a {@link debounceSync} when set.
+   * Creates a linked signal derived from any in-flight {@link _pendingSync} or {@link value},
+   * initiating a {@link debounceSync} when set.
    */
-  private controlValueSignal(): ControlValueSignal<unknown> {
-    const controlValue = linkedSignal(this.value) as ControlValueSignal<unknown>;
-
-    controlValue.rawSet = controlValue.set;
-    controlValue.set = (newValue) => {
-      // We intentionally allow same-value updates here to ensure that setting the control value
-      // (even to the same value) still marks the control as dirty.
-      controlValue.rawSet(newValue);
-      this.markAsDirty();
-      this.debounceSync();
-    };
-    const rawUpdate = controlValue.update;
-    controlValue.update = (updateFn) => {
-      // We intentionally allow same-value updates here to ensure that updating the control value
-      // (even to the same value) still marks the control as dirty.
-      rawUpdate(updateFn);
-      this.markAsDirty();
-      this.debounceSync();
-    };
-
-    return controlValue;
-  }
-
-  /**
-   * Synchronizes the {@link controlValue} with the {@link value} signal immediately.
-   */
-  private sync() {
-    this.value.set(this.controlValue());
+  private controlValueSignal(): WritableSignal<unknown> {
+    return linkedSignal(
+      () => {
+        if (this.hasPendingSync()) {
+          const pending = this._pendingSync!();
+          if (pending !== undefined) {
+            return pending.value;
+          }
+        }
+        return this.value();
+      },
+      {
+        set: (newValue) => {
+          if (untracked(this.structure.isOrphaned)) {
+            return;
+          }
+          // We intentionally allow same-value updates here to ensure that setting the control value
+          // (even to the same value) still marks the control as dirty.
+          this.markAsDirty();
+          this.debounceSync(newValue);
+        },
+      },
+    );
   }
 
   /**
    * If there is a pending sync, abort it and sync immediately.
    */
   flushSync() {
-    const pending = this.pendingSync();
-    if (pending && !pending.signal.aborted) {
-      pending.abort();
-      this.sync();
+    if (untracked(this.structure.isOrphaned)) {
+      return;
+    }
+    const pending = this.clearPendingSync(/* abort */ false);
+    if (pending && !pending.controller.signal.aborted) {
+      try {
+        this.value.set(pending.value);
+      } finally {
+        pending.controller.abort();
+      }
     }
   }
 
   /**
-   * Initiates a debounced {@link sync}.
+   * Initiates a debounced sync of `newValue` to {@link value}.
    *
-   * If a debouncer is configured, the synchronization will occur after the debouncer resolves. If
-   * no debouncer is configured, the synchronization happens immediately. If {@link controlValue} is
-   * updated again while a debounce is pending, the previous debounce operation is aborted in favor
-   * of the new one.
+   * If a debouncer is configured and returns a `Promise`, `newValue` is buffered in
+   * {@link _pendingSync} until the debouncer resolves. If no debouncer is configured (or the
+   * debouncer returns synchronously), the synchronization happens synchronously with no extra
+   * allocations. If {@link controlValue} is updated again while a debounce is pending, the
+   * previous debounce operation is aborted in favor of the new one.
    */
-  private async debounceSync() {
-    const debouncer = untracked(() => {
-      this.pendingSync()?.abort();
-      return this.nodeState.debouncer();
-    });
+  private debounceSync(newValue: unknown): void {
+    this.clearPendingSync(/* abort */ true);
+    const debouncer = untracked(this.nodeState.debouncer);
 
     if (debouncer) {
       const controller = new AbortController();
       const promise = debouncer(controller.signal);
       if (promise) {
-        this.pendingSync.set(controller);
-        await promise;
-        if (controller.signal.aborted) {
-          return; // Do not sync if the debounce was aborted.
-        }
+        this.awaitDebouncedSync(promise, controller, newValue);
+        return;
       }
     }
 
-    if (this.structure.isOrphaned()) {
+    if (untracked(this.structure.isOrphaned)) {
       return;
     }
 
-    this.sync();
+    this.value.set(newValue);
+  }
+
+  private async awaitDebouncedSync(
+    promise: Promise<void>,
+    controller: AbortController,
+    newValue: unknown,
+  ): Promise<void> {
+    const pending: PendingSync = {controller, value: newValue};
+    const pendingSync = this.getPendingSync();
+    pendingSync.set(pending);
+    this.hasPendingSync.set(true);
+    try {
+      await promise;
+    } catch (err) {
+      if (!untracked(this.structure.isOrphaned) && untracked(pendingSync) === pending) {
+        pendingSync.set(undefined);
+        this.hasPendingSync.set(false);
+      }
+      throw err;
+    }
+    if (untracked(this.structure.isOrphaned)) {
+      this.hasPendingSync.set(false);
+      return;
+    }
+    const current = untracked(pendingSync);
+    if (controller.signal.aborted || current !== pending) {
+      if (current === undefined) {
+        this.hasPendingSync.set(false);
+      }
+      return; // Do not sync if the debounce was aborted or superseded.
+    }
+    pendingSync.set(undefined);
+    this.hasPendingSync.set(false);
+    this.value.set(newValue);
   }
 
   /**

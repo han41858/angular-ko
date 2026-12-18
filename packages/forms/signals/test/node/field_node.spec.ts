@@ -1584,6 +1584,181 @@ describe('FieldNode', () => {
     });
   });
 
+  describe('controlValue', () => {
+    it('should follow the model when an object is set back to its previous value', () => {
+      const model = signal({name: 'foo'});
+      const f = form(model, {injector: TestBed.inject(Injector)});
+      expect(f.name().controlValue()).toBe('foo');
+
+      f.name().controlValue.set('bar');
+      model.set({name: 'foo'});
+
+      expect(f.name().value()).toBe('foo');
+      expect(f.name().controlValue()).toBe('foo');
+    });
+
+    it('should follow the model when a nested array is set back to its previous value', () => {
+      const model = signal({names: ['foo']});
+      const f = form(model, {injector: TestBed.inject(Injector)});
+      expect(f.names[0]().controlValue()).toBe('foo');
+
+      f.names[0]().controlValue.set('bar');
+      model.set({names: ['foo']});
+
+      expect(f.names[0]().value()).toBe('foo');
+      expect(f.names[0]().controlValue()).toBe('foo');
+    });
+
+    it('should follow the model when a debounced child field syncs and is then set back', async () => {
+      const {promise, resolve} = Promise.withResolvers<void>();
+      const model = signal({name: 'foo'});
+      const f = form(
+        model,
+        (p) => {
+          debounce(p.name, () => promise);
+        },
+        {injector: TestBed.inject(Injector)},
+      );
+      expect(f.name().controlValue()).toBe('foo');
+
+      f.name().controlValue.set('bar');
+      expect(f.name().value()).toBe('foo');
+      expect(f.name().controlValue()).toBe('bar');
+
+      resolve();
+      await Promise.resolve();
+      model.set({name: 'foo'});
+
+      expect(f.name().value()).toBe('foo');
+      expect(f.name().controlValue()).toBe('foo');
+    });
+
+    it('should follow the model when flushSync runs on a child field and it is then set back', () => {
+      const model = signal({name: 'foo'});
+      const f = form(
+        model,
+        (p) => {
+          debounce(p.name, 'blur');
+        },
+        {injector: TestBed.inject(Injector)},
+      );
+      expect(f.name().controlValue()).toBe('foo');
+
+      f.name().controlValue.set('bar');
+      expect(f.name().controlValue()).toBe('bar');
+
+      f.name().markAsTouched();
+      model.set({name: 'foo'});
+
+      expect(f.name().value()).toBe('foo');
+      expect(f.name().controlValue()).toBe('foo');
+    });
+
+    it('should reflect clamped values when a custom model setter rejects or modifies the write', () => {
+      const model = signal({amount: 500});
+      const rawSet = model.set;
+      model.set = (next) => rawSet({amount: Math.min(next.amount, 500)});
+      model.update = (fn) => model.set(fn(model()));
+
+      const f = form(model, {injector: TestBed.inject(Injector)});
+      expect(f.amount().controlValue()).toBe(500);
+
+      f.amount().controlValue.set(5000);
+
+      expect(f.amount().value()).toBe(500);
+      expect(f.amount().controlValue()).toBe(500);
+    });
+
+    it('should not throw when the write removes the field from the model', async () => {
+      const model = signal({items: [{name: 'foo'}, {name: 'bar'}]});
+      const rawSet = model.set;
+      model.set = ({items}) => rawSet({items: items.filter(({name}) => name !== '')});
+      model.update = (updateFn) => model.set(updateFn(model()));
+      const f = form(model, {injector: TestBed.inject(Injector)});
+      const name = f.items[1].name();
+      expect(name.controlValue()).toBe('bar');
+
+      name.controlValue.set('');
+      await Promise.resolve();
+
+      expect(model().items.map(({name}) => name)).toEqual(['foo']);
+    });
+
+    it('should not overwrite an unobserved external model change when debounce resolves', async () => {
+      const {promise, resolve} = Promise.withResolvers<void>();
+      const model = signal({name: 'foo'});
+      const f = form(
+        model,
+        (p) => {
+          debounce(p.name, () => promise);
+        },
+        {injector: TestBed.inject(Injector)},
+      );
+      expect(f.name().controlValue()).toBe('foo');
+
+      f.name().controlValue.set('bar');
+      // External write while debounce is pending, without reading controlValue/value in between.
+      model.set({name: 'external'});
+
+      resolve();
+      await Promise.resolve();
+
+      expect(f.name().value()).toBe('external');
+      expect(f.name().controlValue()).toBe('external');
+    });
+
+    it('should not mark an orphaned field dirty when controlValue.set is called', () => {
+      const model = signal({items: [{name: 'foo'}, {name: 'bar'}]});
+      const f = form(model, {injector: TestBed.inject(Injector)});
+      const removed = f.items[1].name();
+      const markAsDirtySpy = spyOn(removed, 'markAsDirty').and.callThrough();
+
+      model.set({items: [{name: 'foo'}]});
+      removed.controlValue.set('baz');
+
+      expect(markAsDirtySpy).not.toHaveBeenCalled();
+      expect(f().dirty()).toBe(false);
+    });
+
+    it('should not clobber re-entrant controlValue.set from a debouncer abort listener on flushSync or reset', () => {
+      let triggerReentrantOnAbort = false;
+      const model = signal({name: 'foo'});
+      const f = form(
+        model,
+        (p) => {
+          debounce(p.name, (_ctx, abortSignal) => {
+            return new Promise<void>((resolve) => {
+              abortSignal.addEventListener(
+                'abort',
+                () => {
+                  if (triggerReentrantOnAbort) {
+                    triggerReentrantOnAbort = false;
+                    f.name().controlValue.set('from-abort');
+                  }
+                  resolve();
+                },
+                {once: true},
+              );
+            });
+          });
+        },
+        {injector: TestBed.inject(Injector)},
+      );
+
+      // Re-entrant controlValue.set during flushSync (markAsTouched) should win over the flushed value.
+      f.name().controlValue.set('first');
+      triggerReentrantOnAbort = true;
+      f.name().markAsTouched();
+      expect(f.name().controlValue()).toBe('from-abort');
+
+      // Re-entrant controlValue.set during reset should not be cleared by the outer reset.
+      f.name().controlValue.set('second');
+      triggerReentrantOnAbort = true;
+      f.name().reset();
+      expect(f.name().controlValue()).toBe('from-abort');
+    });
+  });
+
   describe('reset', () => {
     it('should propagate to descendants', () => {
       const model = signal({a: {b: 2}});
