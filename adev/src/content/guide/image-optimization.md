@@ -634,17 +634,46 @@ providers: [
 ### `srcset` 자동 생성 비활성화
 
 <!--
-To disable srcset generation for a single image, you can add the `disableOptimizedSrcset` attribute on the image:
+To disable srcset generation for a single image, add the `disableOptimizedSrcset` attribute on the image:
 
 ```html
 <img ngSrc="about.jpg" disableOptimizedSrcset />
 ```
 -->
 
-`srcset` 자동 생성을 비활성화하려면 이미지 엘리먼트에 `disableOptimizedSrcset` 어트리뷰트를 추가하면 됩니다:
+단일 이미지의 `srcset` 자동 생성을 비활성화하려면 이미지 엘리먼트에 `disableOptimizedSrcset` 어트리뷰트를 추가하세요:
 
 ```html
 <img ngSrc="about.jpg" disableOptimizedSrcset />
+```
+
+<!--
+You can also combine `disableOptimizedSrcset` with a predefined `[srcset]` binding, such as when your backend returns pre-signed image URLs. `NgOptimizedImage` passes the `[srcset]` value through to the `<img>` element and uses it for `imagesrcset` on server-side preload `<link>` tags for `priority` images:
+
+```html
+<img
+  [ngSrc]="image.src"
+  [srcset]="image.srcset"
+  disableOptimizedSrcset
+  sizes="100vw"
+  priority
+  fill
+/>
+```
+-->
+
+백엔드에서 미리 서명된 이미지 URL을 반환하는 경우처럼, `disableOptimizedSrcset`을 미리 정의된 `[srcset]` 바인딩과 함께 사용할 수도 있습니다.
+`NgOptimizedImage`는 `[srcset]` 값을 `<img>` 엘리먼트에 그대로 전달하고, 서버 측에서 `priority` 이미지의 사전 로드를 위해 생성하는 `<link>` 태그의 `imagesrcset`에도 이 값을 사용합니다.
+
+```html
+<img
+  [ngSrc]="image.src"
+  [srcset]="image.srcset"
+  disableOptimizedSrcset
+  sizes="100vw"
+  priority
+  fill
+/>
 ```
 
 <!--
