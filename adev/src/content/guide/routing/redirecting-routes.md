@@ -109,7 +109,6 @@ By default, all redirects use the `prefix` strategy.
 ### `pathMatch: 'prefix'`
 -->
 
-
 ### `pathMatch: 'prefix'`
 
 <!--
@@ -154,7 +153,6 @@ export const routes: Routes = [
 <!--
 ### `pathMatch: 'full'`
 -->
-
 
 ### `pathMatch: 'full'`
 
