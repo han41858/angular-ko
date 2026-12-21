@@ -325,7 +325,7 @@ import {Router, RedirectCommand} from '@angular/router';
 
 @Component({
   selector: 'app-account',
-  template: `<p>Account Details</p>`,
+  template: `<p>Account: {{ accountData.value()?.name }}</p>`,
 })
 export class AccountPage {
   private router = inject(Router);
@@ -334,7 +334,7 @@ export class AccountPage {
     loader: async () => {
       const response = await fetch('/api/account');
       if (response.status === 401) {
-        // Automatically redirects to /login when unauthorized
+        // Redirects to /login once the template reads `accountData.value()`
         throw new RedirectCommand(this.router.parseUrl('/login'));
       }
       return response.json();
@@ -344,6 +344,8 @@ export class AccountPage {
 ```
 
 When a `RedirectCommand` is thrown inside a routed component constructor, lifecycle hook, or route resource loader, the Angular Router intercepts the command and dispatches navigation to the target URL automatically.
+
+IMPORTANT: A component `resource()` stores the error from its loader and throws it when `value()` is read, so the redirect only happens if the template reads the value. Checking `hasValue()` first prevents the redirect, because it returns `false` for a failed resource. Redirects triggered while a component renders also require [`withErrorBoundaries()`](/guide/routing/error-boundaries#global-error-boundary-configuration).
 -->
 
 <a id="redirecting-from-components-and-resources-with-redirectcommand"></a>
@@ -358,7 +360,7 @@ import {Router, RedirectCommand} from '@angular/router';
 
 @Component({
   selector: 'app-account',
-  template: `<p>Account Details</p>`,
+  template: `<p>Account: {{ accountData.value()?.name }}</p>`,
 })
 export class AccountPage {
   private router = inject(Router);
@@ -367,7 +369,7 @@ export class AccountPage {
     loader: async () => {
       const response = await fetch('/api/account');
       if (response.status === 401) {
-        // 인증되지 않으면 자동으로 /login으로 리다이렉트
+        // 템플릿에서 `accountData.value()`를 읽으면 /login으로 리다이렉트
         throw new RedirectCommand(this.router.parseUrl('/login'));
       }
       return response.json();
@@ -377,6 +379,10 @@ export class AccountPage {
 ```
 
 라우팅된 컴포넌트의 생성자, 생명주기 훅, 또는 라우팅 리소스 로더 안에서 `RedirectCommand`를 던지면 Angular 라우터가 이를 가로채 대상 URL로 자동으로 이동합니다.
+
+중요: 컴포넌트의 `resource()`는 로더에서 발생한 오류를 저장하고 `value()`를 읽을 때 해당 오류를 던지므로, 템플릿에서 값을 읽을 때만 리다이렉트가 발생합니다.
+실패한 리소스의 `hasValue()`는 `false`를 반환하므로 이를 먼저 확인하면 리다이렉트가 발생하지 않습니다.
+컴포넌트를 렌더링하는 중에 리다이렉트하려면 [`withErrorBoundaries()`](/guide/routing/error-boundaries#global-error-boundary-configuration)도 필요합니다.
 
 <!--
 ## Next steps
