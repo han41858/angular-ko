@@ -281,10 +281,10 @@ export const appConfig: ApplicationConfig = {
 
 ### 옵션
 
-| 옵션 | 타입 | 설명 |
-| --- | --- | --- |
-| `defaultErrorComponent` | `Type<unknown>` | 자체 `errorComponent`가 없는 라우팅 규칙에서 오류가 발생하면 렌더링할 기본 대체 컴포넌트입니다. |
-| `onError` | `(error: Error, details?: ErrorDetails) => void` | 라우터 오류 경계가 오류를 포착할 때마다 호출되는 전역 콜백입니다. 모니터링 서비스에 원격 측정 데이터를 보내는 데 적합합니다. |
+| 옵션                    | 타입                                             | 설명                                                                                                                         |
+| ----------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `defaultErrorComponent` | `Type<unknown>`                                  | 자체 `errorComponent`가 없는 라우팅 규칙에서 오류가 발생하면 렌더링할 기본 대체 컴포넌트입니다.                              |
+| `onError`               | `(error: Error, details?: ErrorDetails) => void` | 라우터 오류 경계가 오류를 포착할 때마다 호출되는 전역 콜백입니다. 모니터링 서비스에 원격 측정 데이터를 보내는 데 적합합니다. |
 
 ---
 
@@ -299,7 +299,7 @@ import {Router, RedirectCommand} from '@angular/router';
 
 @Component({
   selector: 'app-user-profile',
-  template: `...`,
+  template: `<p>Name: {{ userData.value()?.name }}</p>`,
 })
 export class UserProfile {
   private router = inject(Router);
@@ -308,7 +308,7 @@ export class UserProfile {
     loader: async () => {
       const response = await fetch('/api/user');
       if (response.status === 401) {
-        // Automatically redirects to /login when unauthorized
+        // Redirects to /login once the template reads `userData.value()`
         throw new RedirectCommand(this.router.parseUrl('/login'));
       }
       return response.json();
@@ -316,6 +316,8 @@ export class UserProfile {
   });
 }
 ```
+
+A component `resource()` stores the error from its loader and throws it when `value()` is read, so the redirect only happens if the template reads the value. Checking `hasValue()` first prevents the redirect, because it returns `false` for a failed resource.
 
 When a `RedirectCommand` is thrown:
 
@@ -337,7 +339,7 @@ import {Router, RedirectCommand} from '@angular/router';
 
 @Component({
   selector: 'app-user-profile',
-  template: `...`,
+  template: `<p>Name: {{ userData.value()?.name }}</p>`,
 })
 export class UserProfile {
   private router = inject(Router);
@@ -346,7 +348,7 @@ export class UserProfile {
     loader: async () => {
       const response = await fetch('/api/user');
       if (response.status === 401) {
-        // 인증되지 않으면 자동으로 /login으로 리다이렉트
+        // 템플릿에서 `userData.value()`를 읽으면 /login으로 리다이렉트
         throw new RedirectCommand(this.router.parseUrl('/login'));
       }
       return response.json();
@@ -354,6 +356,9 @@ export class UserProfile {
   });
 }
 ```
+
+컴포넌트의 `resource()`는 로더에서 발생한 오류를 저장하고 `value()`를 읽을 때 해당 오류를 던지므로, 템플릿에서 값을 읽을 때만 리다이렉트가 발생합니다.
+실패한 리소스의 `hasValue()`는 `false`를 반환하므로 이를 먼저 확인하면 리다이렉트가 발생하지 않습니다.
 
 `RedirectCommand`를 던지면 다음과 같이 동작합니다.
 
@@ -367,7 +372,7 @@ export class UserProfile {
 
 It is helpful to understand the distinction between **view-layer errors** and **navigation pipeline errors**:
 
-- **View-layer errors (Error boundaries)**: Occur inside component constructors, dependency injection, lifecycle hooks (`ngOnInit`), template expressions, and component `resource()` loaders. These are caught by `RouterOutlet` and display the `errorComponent`.
+- **View-layer errors (Error boundaries)**: Occur inside component constructors, dependency injection, lifecycle hooks (`ngOnInit`), and template expressions, including reading the `value()` of a failed `resource()`. These are caught by `RouterOutlet` and display the `errorComponent`.
 - **Navigation pipeline errors (`NavigationError`)**: Occur before route activation, such as failing `canActivate` / `canMatch` guards or route `resolve` data functions. These halt the navigation transition before reaching the outlet and can be customized using `withNavigationErrorHandler`.
 
 NOTE: When an error boundary displays an `errorComponent`, `canDeactivate` guards configured for that route run when navigating away. The guard receives the active `errorComponent` instance as its `component` parameter. If your guard accesses component-specific properties or methods, verify the component type or safely handle the error component instance.
@@ -379,7 +384,7 @@ NOTE: When an error boundary displays an `errorComponent`, `canDeactivate` guard
 
 **뷰 계층 오류**와 **내비게이션 파이프라인 오류**는 다음과 같이 구분합니다.
 
-- **뷰 계층 오류(오류 경계)**: 컴포넌트 생성자, 의존성 주입, 생명주기 훅(`ngOnInit`), 템플릿 표현식, 컴포넌트의 `resource()` 로더에서 발생합니다. `RouterOutlet`이 오류를 포착하고 `errorComponent`를 표시합니다.
+- **뷰 계층 오류(오류 경계)**: 컴포넌트 생성자, 의존성 주입, 생명주기 훅(`ngOnInit`), 실패한 `resource()`의 `value()`를 읽는 경우를 포함한 템플릿 표현식에서 발생합니다. `RouterOutlet`이 오류를 포착하고 `errorComponent`를 표시합니다.
 - **내비게이션 파이프라인 오류(`NavigationError`)**: `canActivate` 또는 `canMatch` 가드나 라우팅 규칙의 `resolve` 데이터 함수가 실패하는 등 라우팅 규칙이 활성화되기 전에 발생합니다. 내비게이션은 아웃렛에 도달하기 전에 중단되며, `withNavigationErrorHandler`로 오류 처리 방식을 변경할 수 있습니다.
 
 참고: 오류 경계가 `errorComponent`를 표시하는 상태에서 다른 곳으로 이동하면 해당 라우팅 규칙에 설정한 `canDeactivate` 가드가 실행됩니다. 가드는 `component` 파라미터로 현재 활성화된 `errorComponent` 인스턴스를 받습니다. 가드가 특정 컴포넌트의 프로퍼티나 메서드에 접근한다면 타입을 확인하거나 오류 컴포넌트 인스턴스를 안전하게 처리하세요.
