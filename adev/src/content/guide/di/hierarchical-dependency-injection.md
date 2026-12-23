@@ -372,11 +372,11 @@ Angular가 `ElementInjector` 계층을 따라 탐색했지만 의존성 객체�
 
 <!--
 Angular's resolution behavior can be modified with `optional`, `self`, `skipSelf` and `host`.
-Import each of them from `@angular/core` and use each in the [`inject`](/api/core/inject) configuration when you inject your service.
+Pass each of them as an option to [`inject`](/api/core/inject) when you inject your service, for example `inject(FlowerService, {self: true})`.
 -->
 
 `optional`, `self`, `skipSelf`, `host`를 사용하면 의존성 객체 결정 방식을 변경할 수 있습니다.
-이 심볼들은 `@angular/core` 패키지로 제공되며, [`inject`](/api/core/inject) 함수를 사용할 때 사용할 수 있습니다.
+서비스를 주입할 때 각 항목을 [`inject`](/api/core/inject) 함수의 옵션으로 전달하세요. 예를 들어 `inject(FlowerService, {self: true})`와 같이 사용할 수 있습니다.
 
 <!--
 ### Types of modifiers

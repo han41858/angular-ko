@@ -1292,7 +1292,7 @@ withHttpTransferCacheOptions({
 });
 ```
 
-Use this only when `POST` requests are **idempotent** and safe to reuse between server and client renders.
+Use this only when `POST` requests are **idempotent** and safe to reuse between server and client renders. Requests with `ArrayBuffer`, `Blob` or `FormData` bodies are never cached.
 
 ---
 -->
@@ -1307,6 +1307,7 @@ withHttpTransferCacheOptions({
 ```
 
 `POST` 요청이 **멱등적**이며 서버와 클라이언트 렌더링 사이에서 안전하게 재사용할 수 있을 때만 사용하세요.
+본문이 `ArrayBuffer`, `Blob`, `FormData`인 요청은 캐시하지 않습니다.
 
 ---
 

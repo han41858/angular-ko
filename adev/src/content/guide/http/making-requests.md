@@ -495,7 +495,11 @@ http
   .subscribe((event) => {
     switch (event.type) {
       case HttpEventType.DownloadProgress:
-        console.log('Downloaded ' + event.loaded + ' out of ' + event.total + ' bytes');
+        if (event.total !== undefined) {
+          console.log('Downloaded ' + event.loaded + ' out of ' + event.total + ' bytes');
+        } else {
+          console.log('Downloaded ' + event.loaded + ' bytes');
+        }
         break;
       case HttpEventType.Response:
         console.log('Finished downloading!');
@@ -503,6 +507,8 @@ http
     }
   });
 ```
+
+`event.total` can be `undefined` when the size of the response body is not known in advance, for example for a compressed response or a response without a `Content-Length` header.
 
 <docs-callout important title="Literal value for `observe`">
 Because the value of `observe` affects the type returned by `HttpClient`, it must have a literal type and not a `string` type.
@@ -542,7 +548,11 @@ http
   .subscribe((event) => {
     switch (event.type) {
       case HttpEventType.DownloadProgress:
-        console.log('Downloaded ' + event.loaded + ' out of ' + event.total + ' bytes');
+        if (event.total !== undefined) {
+          console.log('Downloaded ' + event.loaded + ' out of ' + event.total + ' bytes');
+        } else {
+          console.log('Downloaded ' + event.loaded + ' bytes');
+        }
         break;
       case HttpEventType.Response:
         console.log('Finished downloading!');
@@ -550,6 +560,8 @@ http
     }
   });
 ```
+
+압축된 응답이나 `Content-Length` 헤더가 없는 응답처럼 응답 본문의 크기를 미리 알 수 없다면 `event.total`이 `undefined`일 수 있습니다.
 
 <docs-callout important title="`observe`에는 리터럴 값을 사용하세요">
 `observe` 값은 `HttpClient`의 반환 타입에 영향을 미치므로, `string` 타입이 아니라 리터럴 타입이어야 합니다.
