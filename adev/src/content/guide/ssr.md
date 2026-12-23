@@ -1283,7 +1283,7 @@ Angular는 요청이나 응답을 전송 캐시에 저장할 수 있는지 판�
 ### `includePostRequests`
 
 <!--
-By default, only `GET`, `QUERY` and `HEAD` requests are cached.  
+By default, only `GET`, `QUERY` and `HEAD` requests are cached.
 You can enable caching for `POST` requests when they are used as read operations such as GraphQL queries.
 
 ```ts
