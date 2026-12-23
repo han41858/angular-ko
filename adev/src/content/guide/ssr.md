@@ -226,7 +226,7 @@ The server routing configuration lets you specify how each route in your applica
 | ------------------- | ----------------------------------------------------------------------------------------------- |
 | **Server (SSR)**    | 요청마다 서버에서 애플리케이션을 렌더링하고, 콘텐츠가 완성된 HTML 페이지를 브라우저로 보냅니다. |
 | **Client (CSR)**    | 브라우저에서 애플리케이션을 렌더링합니다. Angular의 기본 동작입니다.                            |
-| **Prerender (SSG)** | 빌드 시점에 애플리케이션을 사전 렌더링해서 각 라우팅 규칙의 정적 HTML 파일을 생성합니다.             |
+| **Prerender (SSG)** | 빌드 시점에 애플리케이션을 사전 렌더링해서 각 라우팅 규칙의 정적 HTML 파일을 생성합니다.        |
 
 <!--
 #### Choosing a rendering mode
@@ -1058,10 +1058,10 @@ NOTE: The `format` option is only considered when the build does not produce a s
 `prerender` 옵션의 `format` 프로퍼티는 Angular가 각 사전 렌더링 경로에 대해 생성하는 파일 구조를 제어합니다.
 경로가 `about`인 라우팅 규칙의 경우 다음과 같습니다:
 
-| `format`            | 사전 렌더링 파일     |
-| ------------------- | -------------------- |
-| `directory` (기본값) | `about/index.html`   |
-| `file`              | `about.html`         |
+| `format`             | 사전 렌더링 파일   |
+| -------------------- | ------------------ |
+| `directory` (기본값) | `about/index.html` |
+| `file`               | `about.html`       |
 
 정적 호스팅 서비스에서 끝에 슬래시를 붙인 경로로 리디렉션하지 않고 콘텐츠를 제공하려면 `<route>.html` 파일이 필요한 경우, `format`을 `"file"`로 설정할 수 있습니다.
 
