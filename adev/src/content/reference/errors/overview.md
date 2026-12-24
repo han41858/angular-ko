@@ -60,12 +60,16 @@
 | `NG01055` | [Missing control for `formControlName`](errors/NG01055)                              |
 | `NG01101` | [Wrong Async Validator Return Type](errors/NG01101)                                  |
 | `NG01203` | [Missing value accessor](errors/NG01203)                                             |
+| `NG01354` | [NgModel in child component cannot reach parent form](errors/NG01354)                |
 | `NG01902` | [Orphan field in signal forms](errors/NG01902)                                       |
+| `NG01904` | [Orphaned array field in signal forms](errors/NG01904)                               |
 | `NG02200` | [Missing Iterable Differ](errors/NG02200)                                            |
 | `NG02800` | [JSONP support in HttpClient configuration](errors/NG02800)                          |
 | `NG02802` | [Headers not transferred by HttpTransferCache](errors/NG02802)                       |
 | `NG02825` | [Fetch response body exceeds the configured limit](errors/NG02825)                   |
 | `NG05000` | [Hydration with unsupported Zone.js instance.](errors/NG05000)                       |
+| `NG05101` | [No event manager plugin found for event](errors/NG05101)                            |
+| `NG05102` | [Unsupported event target](errors/NG05102)                                           |
 | `NG05104` | [Root element was not found.](errors/NG05104)                                        |
 | `NG05106` | [Insertion reference node not found](errors/NG05106)                                 |
 | `NG05201` | [Unsafe resource URL passed to DomSanitizer](errors/NG05201)                         |
@@ -117,12 +121,16 @@
 | `NG01055` | [`formControlName`에 해당하는 컨트롤 누락](errors/NG01055)                   |
 | `NG01101` | [잘못된 비동기 유효성 검사기 반환 타입](errors/NG01101)                      |
 | `NG01203` | [누락된 값 접근자](errors/NG01203)                                           |
+| `NG01354` | [자식 컴포넌트의 NgModel이 부모 폼에 접근할 수 없음](errors/NG01354)         |
 | `NG01902` | [시그널 폼에서 연결이 끊어진 필드](errors/NG01902)                           |
+| `NG01904` | [시그널 폼에서 연결이 끊어진 배열 필드](errors/NG01904)                      |
 | `NG02200` | [반복 가능한 값의 변경 감지기 누락](errors/NG02200)                          |
 | `NG02800` | [HttpClient 설정의 JSONP 지원](errors/NG02800)                               |
 | `NG02802` | [HttpTransferCache가 전송하지 않은 헤더](errors/NG02802)                     |
 | `NG02825` | [Fetch 응답 본문이 설정한 한도를 초과함](errors/NG02825)                     |
 | `NG05000` | [지원하지 않는 Zone.js 인스턴스로 수행하는 하이드레이션](errors/NG05000)     |
+| `NG05101` | [이벤트에 해당하는 이벤트 관리자 플러그인을 찾을 수 없음](errors/NG05101)    |
+| `NG05102` | [지원하지 않는 이벤트 대상](errors/NG05102)                                  |
 | `NG05104` | [루트 엘리먼트를 찾을 수 없음](errors/NG05104)                               |
 | `NG05106` | [삽입 기준 노드를 찾을 수 없음](errors/NG05106)                              |
 | `NG05201` | [안전하지 않은 리소스 URL이 DomSanitizer에 전달됨](errors/NG05201)           |
@@ -164,6 +172,6 @@
 | `NG8002` | [유효하지 않은 속성](errors/NG8002)                           |
 | `NG8003` | [누락된 참조 대상](errors/NG8003)                             |
 | `NG8011` | [제어 흐름이 콘텐츠 프로젝션을 차단함](errors/NG8011)         |
-| `NG8022` | [폼 필드에서 지원하지 않는 바인딩](errors/NG8022)       |
+| `NG8022` | [폼 필드에서 지원하지 않는 바인딩](errors/NG8022)             |
 | `NG8023` | [같은 엘리먼트와 일치하는 여러 컴포넌트](errors/NG8023)       |
 | `NG8024` | [충돌하는 호스트 디렉티브 바인딩](errors/NG8024)              |

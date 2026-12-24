@@ -116,7 +116,7 @@ export class ProfilePhoto { }
 <!--
 By default, Angular uses emulated encapsulation so that a component's styles only apply to elements
 defined in that component's template. In this mode, the framework generates a unique HTML attribute
-for each component instance, adds that attribute to elements in the component's template, and
+for each component definition, adds that attribute to elements in the component's template, and
 inserts that attribute into the CSS selectors defined in your component's styles.
 
 This mode ensures that a component's styles do not leak out and affect other components. However,
@@ -136,7 +136,7 @@ as `::shadow` or `::part`.
 -->
 
 기본적으로 Angular는 에뮬레이션된 뷰 캡슐화 정책을 사용하기 때문에 컴포넌트의 스타일은 컴포넌트 템플릿에 있는 엘리먼트에만 적용됩니다.
-Angular는 이 모드에서 컴포넌트 인스턴스마다 고유한 HTML 어트리뷰트를 생성해서 컴포넌트 템플릿의 엘리먼트에 추가하고, 컴포넌트 스타일에도 해당 어트리뷰트를 추가합니다.
+Angular는 이 모드에서 컴포넌트 정의마다 고유한 HTML 어트리뷰트를 생성해서 컴포넌트 템플릿의 엘리먼트에 추가하고, 컴포넌트 스타일에도 해당 어트리뷰트를 추가합니다.
 
 이 모드를 사용하면 한 컴포넌트의 스타일이 다른 컴포넌트에 영향을 주지 않습니다.
 다만 컴포넌트 밖에 정의된 전역 스타일은 컴포넌트 안의 엘리먼트에 영향을 줄 수 있습니다.
@@ -272,16 +272,13 @@ Angular는 스타일 엘리먼트 내부에는 바인딩 문법을 지원하지 
 ## 외부 스타일 파일 참조하기 {#referencing-external-style-files}
 
 <!--
-Component templates can
-use [the `<link>` element](https://developer.mozilla.org/docs/Web/HTML/Element/link) to
-reference CSS files. Additionally, your CSS may
+Your CSS may
 use [the `@import`at-rule](https://developer.mozilla.org/docs/Web/CSS/@import) to reference
 CSS files. Angular treats these references as _external_ styles. External styles are not affected by
 emulated view encapsulation.
 -->
 
-컴포넌트 템플릿에서 외부 CSS 파일을 참조하기 위해 [`<link>` 엘리먼트](https://developer.mozilla.org/docs/Web/HTML/Element/link)를 사용할 수 있습니다.
-그리고 CSS 스타일 안에서 [`@import`](https://developer.mozilla.org/docs/Web/CSS/@import)를 사용해서 외부 CSS 파일을 참조할 수도 있습니다.
+CSS에서 [`@import`](https://developer.mozilla.org/docs/Web/CSS/@import)를 사용해서 외부 CSS 파일을 참조할 수 있습니다.
 Angular는 이런 참조 방식을 컴포넌트 _외부_ 스타일로 간주합니다.
 컴포넌트 외부 스타일은 에뮬레이션 뷰 캡슐화의 영향을 받지 않습니다.
 

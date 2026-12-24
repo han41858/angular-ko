@@ -16,7 +16,13 @@ For more information about the attacks and mitigations described below, see the 
 
 <docs-callout title="Reporting vulnerabilities">
 
-Angular is part of Google [Open Source Software Vulnerability Reward Program](https://bughunters.google.com/about/rules/6521337925468160/google-open-source-software-vulnerability-reward-program-rules). For vulnerabilities in Angular, please submit your report at [https://bughunters.google.com](https://bughunters.google.com/report).
+To report a security vulnerability in Angular, use GitHub Private Vulnerability Reporting on the relevant repository so fixes and advisories can be coordinated before public disclosure. Do not open public issues or pull requests for security vulnerabilities.
+
+- Angular Framework (`angular/angular`): [Report a vulnerability](https://github.com/angular/angular/security/advisories/new) ([security policy](https://github.com/angular/angular/blob/main/SECURITY.md))
+- Angular CLI and `@angular/ssr` (`angular/angular-cli`): [Report a vulnerability](https://github.com/angular/angular-cli/security/advisories/new) ([security policy](https://github.com/angular/angular-cli/blob/main/SECURITY.md))
+- Angular Material, CDK, and Aria (`angular/components`): [Report a vulnerability](https://github.com/angular/components/security/advisories/new) ([security policy](https://github.com/angular/components/blob/main/SECURITY.md))
+
+Google's [Open Source Software Vulnerability Reward Program](https://bughunters.google.com/about/rules/open-source/google-open-source-software-vulnerability-reward-program-rules) is currently paused for product vulnerabilities, though supply chain vulnerability reports can still be submitted [here](https://bughunters.google.com/report).
 
 For more information about how Google handles security issues, see [Google's security philosophy](https://www.google.com/about/appsecurity).
 
@@ -32,8 +38,15 @@ For more information about how Google handles security issues, see [Google's sec
 
 <docs-callout title="취약점 신고하기">
 
-Angular는 Google [오픈소스 소프트웨어 취약점 보상 프로그램](https://bughunters.google.com/about/rules/6521337925468160/google-open-source-software-vulnerability-reward-program-rules)에 참여하고 있습니다.
-Angular의 취약점은 [https://bughunters.google.com](https://bughunters.google.com/report)에서 신고해 주세요.
+Angular의 보안 취약점을 신고하려면 해당 저장소의 GitHub 비공개 취약점 신고 기능(GitHub Private Vulnerability Reporting)을 사용하세요.
+이렇게 하면 공개 전에 수정 사항과 보안 권고를 조율할 수 있습니다.
+보안 취약점에 대해서는 공개 이슈나 풀 리퀘스트를 생성하지 마세요.
+
+- Angular 프레임워크 (`angular/angular`): [취약점 신고](https://github.com/angular/angular/security/advisories/new) ([보안 정책](https://github.com/angular/angular/blob/main/SECURITY.md))
+- Angular CLI 및 `@angular/ssr` (`angular/angular-cli`): [취약점 신고](https://github.com/angular/angular-cli/security/advisories/new) ([보안 정책](https://github.com/angular/angular-cli/blob/main/SECURITY.md))
+- Angular Material, CDK 및 Aria (`angular/components`): [취약점 신고](https://github.com/angular/components/security/advisories/new) ([보안 정책](https://github.com/angular/components/blob/main/SECURITY.md))
+
+Google의 [오픈소스 소프트웨어 취약점 보상 프로그램](https://bughunters.google.com/about/rules/open-source/google-open-source-software-vulnerability-reward-program-rules)은 현재 제품 취약점에 대한 접수를 중단했지만, 공급망 취약점은 여전히 [여기](https://bughunters.google.com/report)에서 신고할 수 있습니다.
 
 Google의 보안 문제 처리 방식에 대한 자세한 내용은 [Google의 보안 철학](https://www.google.com/about/appsecurity)을 참고하세요.
 
@@ -385,7 +398,7 @@ To maintain the "one-time-use" integrity of a nonce, it should ideally be genera
 
 </docs-callout>
 
-NOTE: If you want to [inline the critical CSS](/tools/cli/build#critical-css-inlining) of your application, you can not use the `CSP_NONCE` token, and should prefer the `security.autoCsp` option in the [workspace configuration](reference/configs/workspace-config#extra-build-and-test-options) or set the `ngCspNonce` attribute on the root application element.
+NOTE: If you want to [inline the critical CSS](/tools/cli/build#critical-css-inlining) of your application, you cannot use the `CSP_NONCE` token. Set the `ngCspNonce` attribute on the root application element instead (using the same nonce in both `style-src` and `script-src`), or see [Static hosting without per-response nonces](#static-hosting-without-per-response-nonces) if you cannot generate per-request nonces (`security.autoCsp` only hashes inline scripts, not styles).
 
 If you cannot generate nonces in your project, you can allow inline styles by adding `'unsafe-inline'` to the `style-src` section of the CSP header.
 
@@ -447,7 +460,8 @@ nonce의 "일회용" 속성을 유지하려면 콘텐츠가 사용자에게 전�
 </docs-callout>
 
 참고: 애플리케이션의 [핵심 CSS를 인라인으로 포함](/tools/cli/build#critical-css-inlining)하려면 `CSP_NONCE` 토큰을 사용할 수 없습니다.
-이 경우 [워크스페이스 설정](reference/configs/workspace-config#extra-build-and-test-options)의 `security.autoCsp` 옵션을 사용하거나 최상위 애플리케이션 엘리먼트에 `ngCspNonce` 어트리뷰트를 설정하세요.
+대신 최상위 애플리케이션 엘리먼트에 `ngCspNonce` 어트리뷰트를 설정하고 `style-src`와 `script-src`에 동일한 nonce를 사용하세요.
+요청마다 nonce를 생성할 수 없다면 [응답마다 nonce를 만들 수 없는 정적 호스팅](#static-hosting-without-per-response-nonces)을 참고하세요(`security.autoCsp`는 인라인 스크립트만 해시 처리하며 스타일은 해시 처리하지 않습니다).
 
 프로젝트에서 nonce를 생성할 수 없다면 CSP 헤더의 `style-src` 항목에 `'unsafe-inline'`을 추가해 인라인 스타일을 허용할 수 있습니다.
 
@@ -840,7 +854,7 @@ The malicious code on `evil.com` can't.
 <!--
 `HttpClient` supports a [common mechanism](https://en.wikipedia.org/wiki/Cross-site_request_forgery#Cookie-to-header_token) used to prevent XSRF attacks. When performing HTTP requests, an interceptor reads a token from a cookie, by default `XSRF-TOKEN`, and sets it as an HTTP header, `X-XSRF-TOKEN`. Because only code that runs on your domain could read the cookie, the backend can be certain that the HTTP request came from your client application and not an attacker.
 
-By default, an interceptor sends this header on all mutating requests (such as `POST`) to relative and same origin URLs, but not on `GET` or `HEAD` requests.
+By default, an interceptor sends this header on all mutating requests (such as `POST`) to relative and same origin URLs, but not on `GET`, `HEAD`, or `QUERY` requests.
 
 <docs-callout helpful title="Why not protect GET requests?">
 CSRF protection is only needed for requests that can change state on the backend. By their nature, CSRF attacks cross domain boundaries, and the web's [same-origin policy](https://developer.mozilla.org/docs/Web/Security/Same-origin_policy) will prevent an attacking page from retrieving the results of authenticated `GET` requests.
@@ -859,7 +873,7 @@ To prevent collisions in environments where multiple Angular apps share the same
 HTTP 요청을 보낼 때 인터셉터는 기본적으로 `XSRF-TOKEN`이라는 쿠키에서 토큰을 읽어 `X-XSRF-TOKEN` HTTP 헤더에 설정합니다.
 해당 도메인에서 실행되는 코드만 쿠키를 읽을 수 있으므로, 백엔드는 HTTP 요청이 공격자가 아니라 클라이언트 애플리케이션에서 왔다는 것을 확인할 수 있습니다.
 
-기본적으로 인터셉터는 상대 URL과 동일 출처 URL로 보내는 모든 변경 요청(예: `POST`)에 이 헤더를 첨부하지만, `GET`이나 `HEAD` 요청에는 첨부하지 않습니다.
+기본적으로 인터셉터는 상대 URL과 동일 출처 URL로 보내는 모든 변경 요청(예: `POST`)에 이 헤더를 첨부하지만, `GET`, `HEAD`, `QUERY` 요청에는 첨부하지 않습니다.
 
 <docs-callout helpful title="GET 요청을 보호하지 않는 이유">
 CSRF 방어는 백엔드 상태를 변경할 수 있는 요청에만 필요합니다.

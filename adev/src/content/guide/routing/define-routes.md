@@ -798,7 +798,7 @@ export const routes: Routes = [
 ];
 ```
 
-To learn more about configuring error fallbacks and retrying failed routes, see the [Error boundaries guide](/guide/routing/error-boundaries).
+`errorComponent` only takes effect after you add `withErrorBoundaries()` to `provideRouter`. To learn more about configuring error fallbacks, see the [Error boundaries guide](/guide/routing/error-boundaries).
 -->
 
 <a id="error-fallback-components"></a>
@@ -821,7 +821,8 @@ export const routes: Routes = [
 ];
 ```
 
-오류 대체 컴포넌트 설정과 실패한 라우팅 규칙의 재시도에 관해서는 [오류 경계 가이드](/guide/routing/error-boundaries)를 참고하세요.
+`errorComponent`는 `provideRouter`에 `withErrorBoundaries()`를 추가한 후에만 동작합니다.
+오류 대체 컴포넌트 설정에 관해서는 [오류 경계 가이드](/guide/routing/error-boundaries)를 참고하세요.
 
 <!--
 ## Nested Routes
