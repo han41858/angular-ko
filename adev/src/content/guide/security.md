@@ -400,6 +400,8 @@ To maintain the "one-time-use" integrity of a nonce, it should ideally be genera
 
 NOTE: If you want to [inline the critical CSS](/tools/cli/build#critical-css-inlining) of your application, you cannot use the `CSP_NONCE` token. Set the `ngCspNonce` attribute on the root application element instead (using the same nonce in both `style-src` and `script-src`), or see [Static hosting without per-response nonces](#static-hosting-without-per-response-nonces) if you cannot generate per-request nonces (`security.autoCsp` only hashes inline scripts, not styles).
 
+NOTE: If you use server-side rendering, set the `ngCspNonce` attribute on the root application element instead of relying on the `CSP_NONCE` token. The token only applies to elements that Angular creates at runtime, not to scripts the Angular CLI adds to the HTML at build time, such as the [event replay](/guide/hydration#capturing-and-replaying-events) script. To use a unique nonce per request, set `ngCspNonce` to a placeholder and have your server or edge layer replace it in each response with the nonce from the CSP header.
+
 If you cannot generate nonces in your project, you can allow inline styles by adding `'unsafe-inline'` to the `style-src` section of the CSP header.
 
 | Sections                                         | Details                                                                                                                                                                                                                                                                                                                                                  |
@@ -462,6 +464,10 @@ nonce의 "일회용" 속성을 유지하려면 콘텐츠가 사용자에게 전�
 참고: 애플리케이션의 [핵심 CSS를 인라인으로 포함](/tools/cli/build#critical-css-inlining)하려면 `CSP_NONCE` 토큰을 사용할 수 없습니다.
 대신 최상위 애플리케이션 엘리먼트에 `ngCspNonce` 어트리뷰트를 설정하고 `style-src`와 `script-src`에 동일한 nonce를 사용하세요.
 요청마다 nonce를 생성할 수 없다면 [응답마다 nonce를 만들 수 없는 정적 호스팅](#static-hosting-without-per-response-nonces)을 참고하세요(`security.autoCsp`는 인라인 스크립트만 해시 처리하며 스타일은 해시 처리하지 않습니다).
+
+참고: 서버 사이드 렌더링을 사용한다면 `CSP_NONCE` 토큰에 의존하지 말고 최상위 애플리케이션 엘리먼트에 `ngCspNonce` 어트리뷰트를 설정하세요.
+이 토큰은 Angular가 런타임에 생성하는 엘리먼트에만 적용되며, [이벤트 재생](/guide/hydration#capturing-and-replaying-events) 스크립트처럼 Angular CLI가 빌드 시점에 HTML에 추가하는 스크립트에는 적용되지 않습니다.
+요청마다 고유한 nonce를 사용하려면 `ngCspNonce`를 플레이스홀더로 설정하고, 서버 또는 엣지 계층에서 각 응답을 보낼 때 이를 CSP 헤더의 nonce로 대체하세요.
 
 프로젝트에서 nonce를 생성할 수 없다면 CSP 헤더의 `style-src` 항목에 `'unsafe-inline'`을 추가해 인라인 스타일을 허용할 수 있습니다.
 
