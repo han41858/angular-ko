@@ -140,11 +140,7 @@ export function getOrCreateTNode(
   }
   setCurrentTNode(tNode, true);
   return tNode as
-    | TElementNode
-    | TContainerNode
-    | TElementContainerNode
-    | TProjectionNode
-    | TIcuContainerNode;
+    TElementNode | TContainerNode | TElementContainerNode | TProjectionNode | TIcuContainerNode;
 }
 
 export function createTNodeAtIndex(
