@@ -537,7 +537,7 @@ HTML 템플릿에서는 `@triggerName.start`와 `@triggerName.done`으로 애니
 <!--
 To create an animation with multiple steps run in sequence, use _keyframes_.
 
-Angular's `keyframe()` function allows several style changes within a single timing segment.
+Angular's `keyframes()` function allows several style changes within a single timing segment.
 For example, the button, instead of fading, could change color several times over a single 2-second time span.
 
 <img alt="keyframes" src="assets/images/guide/animations/keyframes-500.png">
@@ -549,7 +549,7 @@ The code for this color change might look like this.
 
 여러 단계를 순서대로 실행하는 애니메이션을 만들려면 _키프레임_ 을 사용하세요.
 
-Angular의 `keyframe()` 함수는 하나의 시간 구간 안에서 스타일을 여러 번 변경할 수 있게 합니다.
+Angular의 `keyframes()` 함수는 하나의 시간 구간 안에서 스타일을 여러 번 변경할 수 있게 합니다.
 예를 들어 버튼이 서서히 사라지는 대신, 2초 동안 색이 여러 번 바뀌게 할 수 있습니다.
 
 <img alt="키프레임" src="assets/images/guide/animations/keyframes-500.png">
