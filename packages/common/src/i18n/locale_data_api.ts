@@ -122,12 +122,12 @@ export enum FormatWidth {
   Medium,
   /**
    * For `en-US`, `'MMMM d, y, h:mm:ss a z'`
-   * (Example: `June 15, 2015 at 9:03:01 AM GMT+1`)
+   * (Example: `June 15, 2015, 9:03:01 AM GMT+1`)
    */
   Long,
   /**
    * For `en-US`, `'EEEE, MMMM d, y, h:mm:ss a zzzz'`
-   * (Example: `Monday, June 15, 2015 at 9:03:01 AM GMT+01:00`)
+   * (Example: `Monday, June 15, 2015, 9:03:01 AM GMT+01:00`)
    */
   Full,
 }
@@ -273,7 +273,7 @@ export function getLocaleId(locale: string): string {
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 export function getLocaleDayPeriods(
   locale: string,
@@ -303,7 +303,7 @@ export function getLocaleDayPeriods(
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 export function getLocaleDayNames(
   locale: string,
@@ -333,7 +333,7 @@ export function getLocaleDayNames(
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 export function getLocaleMonthNames(
   locale: string,
@@ -355,14 +355,14 @@ export function getLocaleMonthNames(
  * @param width The required character width.
 
  * @returns An array of localized era strings.
- * For example, `[AD, BC]` for `en-US`.
+ * For example, `[BC, AD]` for `en-US`.
  * @see [Internationalization (i18n) Guide](guide/i18n)
  *
  * @publicApi
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 export function getLocaleEraNames(
   locale: string,
@@ -428,7 +428,7 @@ export function getLocaleWeekEndRange(locale: string): [WeekDay, WeekDay] {
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 export function getLocaleDateFormat(locale: string, width: FormatWidth): string {
   const data = ɵfindLocaleData(locale);
@@ -447,7 +447,7 @@ export function getLocaleDateFormat(locale: string, width: FormatWidth): string 
  * @publicApi
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 export function getLocaleTimeFormat(locale: string, width: FormatWidth): string {
   const data = ɵfindLocaleData(locale);
@@ -467,7 +467,7 @@ export function getLocaleTimeFormat(locale: string, width: FormatWidth): string 
  *
  * @deprecated 18.0
  * Angular recommends relying on the `Intl` API for i18n.
- * Use `Intl.DateTimeFormat` for date formating instead.
+ * Use `Intl.DateTimeFormat` for date formatting instead.
  */
 export function getLocaleDateTimeFormat(locale: string, width: FormatWidth): string {
   const data = ɵfindLocaleData(locale);
@@ -649,7 +649,7 @@ function checkFullData(data: any) {
  *
  * @param locale A locale code for the locale format rules to use.
  * @returns The rules for the locale, a single time value or array of *from-time, to-time*,
- * or null if no periods are available.
+ * or an empty array if no periods are available.
  *
  * @see {@link getLocaleExtraDayPeriods}
  * @see [Internationalization (i18n) Guide](guide/i18n)
@@ -704,6 +704,10 @@ export function getLocaleExtraDayPeriods(
     data[ɵLocaleDataIndex.ExtraData][ɵExtraLocaleDataIndex.ExtraDayPeriodFormats],
     data[ɵLocaleDataIndex.ExtraData][ɵExtraLocaleDataIndex.ExtraDayPeriodStandalone],
   ];
+  // The extra data is empty for locales that have no day period rules.
+  if (dayPeriodsData.every((periods) => periods === undefined)) {
+    return [];
+  }
   const dayPeriods = getLastDefinedValue(dayPeriodsData, formStyle) || [];
   return getLastDefinedValue(dayPeriods, width) || [];
 }
@@ -775,8 +779,8 @@ function extractTime(time: string): Time {
 /**
  * Retrieves the currency symbol for a given currency code.
  *
- * For example, for the default `en-US` locale, the code `USD` can
- * be represented by the narrow symbol `$` or the wide symbol `US$`.
+ * For example, for the default `en-US` locale, the code `AUD` can
+ * be represented by the narrow symbol `$` or the wide symbol `A$`.
  *
  * @param code The currency code.
  * @param format The format, `wide` or `narrow`.

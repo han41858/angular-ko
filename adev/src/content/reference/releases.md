@@ -249,10 +249,10 @@ IMPORTANT: Angular versions v2 to v20 are no longer supported.
 
 다음 표는 지원 중인 Angular 버전의 상태를 보여 줍니다.
 
-| 버전    | 상태      | 릴리즈 날짜 | 활성 지원 종료 | LTS 종료   |
-| :------ | :-------- | :---------- | :------------- | :--------- |
-| ^22.0.0 | 활성 지원 | 2026-06-03  | 2027-06        | 2028-06    |
-| ^21.0.0 | LTS       | 2025-11-19  | 2026-06-03     | 2027-06    |
+| 버전    | 상태      | 릴리즈 날짜 | 활성 지원 종료 | LTS 종료 |
+| :------ | :-------- | :---------- | :------------- | :------- |
+| ^22.0.0 | 활성 지원 | 2026-06-03  | 2027-06        | 2028-06  |
+| ^21.0.0 | LTS       | 2025-11-19  | 2026-06-03     | 2027-06  |
 
 중요: Angular v2부터 v20까지는 더 이상 지원하지 않습니다.
 
@@ -302,11 +302,11 @@ Angular 팀이 API나 기능을 제거하려고 할 때는 _사용 중단 권고
 
 업데이트할 충분한 시간과 명확한 방법을 제공하기 위해 다음 사용 중단 권고 정책을 따릅니다.
 
-| 사용 중단 권고 단계      | 설명                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 사용 중단 권고 단계 | 설명                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 공지                | 사용 중단을 권고한 API와 기능을 [변경 이력](https://github.com/angular/angular/blob/main/CHANGELOG.md 'Angular 변경 이력')에 공지합니다. 사용 중단을 권고한 API는 [문서](api?status=8)에 ~~취소선~~으로 표시합니다. 사용 중단 권고를 공지할 때 권장하는 업데이트 방법도 함께 안내합니다. 또한 해당 문서의 모든 사용 중단을 권고한 API에 `@deprecated`를 표시하므로, 프로젝트가 이러한 API에 의존하면 텍스트 편집기와 IDE에서 안내를 제공할 수 있습니다. |
-| 사용 중단 권고 기간 | API나 기능이 사용 중단 권고로 표시되더라도 적어도 다음 메이저 릴리즈까지는 유지됩니다(최소 12개월). 그 이후에는 사용 중단을 권고한 API와 기능이 제거 대상이 됩니다. 사용 중단 권고 공지는 어떤 릴리즈에서든 할 수 있지만, 실제 제거는 메이저 릴리즈에서만 이루어집니다. 제거되기 전까지는 LTS 지원 정책에 따라 유지 관리하며, 중요한 문제와 보안 문제만 수정합니다.                                                                             |
-| npm 의존성          | 애플리케이션의 변경이 필요한 npm 의존성 업데이트는 메이저 릴리즈에서만 수행합니다. 마이너 릴리즈에서는 지원하는 버전 범위를 확장하여 피어 의존성을 업데이트하지만, 다음 메이저 버전 전까지 프로젝트에서 이러한 의존성을 업데이트하도록 요구하지 않습니다. 따라서 Angular 마이너 릴리즈 동안에는 Angular 애플리케이션과 라이브러리의 npm 의존성 업데이트가 선택 사항입니다.                                                                 |
+| 사용 중단 권고 기간 | API나 기능이 사용 중단 권고로 표시되더라도 적어도 다음 메이저 릴리즈까지는 유지됩니다(최소 12개월). 그 이후에는 사용 중단을 권고한 API와 기능이 제거 대상이 됩니다. 사용 중단 권고 공지는 어떤 릴리즈에서든 할 수 있지만, 실제 제거는 메이저 릴리즈에서만 이루어집니다. 제거되기 전까지는 LTS 지원 정책에 따라 유지 관리하며, 중요한 문제와 보안 문제만 수정합니다.                                                                                     |
+| npm 의존성          | 애플리케이션의 변경이 필요한 npm 의존성 업데이트는 메이저 릴리즈에서만 수행합니다. 마이너 릴리즈에서는 지원하는 버전 범위를 확장하여 피어 의존성을 업데이트하지만, 다음 메이저 버전 전까지 프로젝트에서 이러한 의존성을 업데이트하도록 요구하지 않습니다. 따라서 Angular 마이너 릴리즈 동안에는 Angular 애플리케이션과 라이브러리의 npm 의존성 업데이트가 선택 사항입니다.                                                                              |
 
 <!--
 ## Compatibility policy
@@ -327,7 +327,7 @@ To guarantee backward compatibility of Angular we run a series of checks before 
 - Comparing the type definitions of the public API surface before and after the change
 - Running the tests of all the applications at Google that depend on Angular
 
-Any changes to the public API surface are made in accordance with the versioning, support, and depreciation policies previously described. In exceptional cases, such as critical security patches, fixes may introduce backwards incompatible changes. Such exceptional cases are accompanied by explicit notice on the framework's official communication channels.
+Any changes to the public API surface are made in accordance with the versioning, support, and deprecation policies previously described. In exceptional cases, such as critical security patches, fixes may introduce backwards incompatible changes. Such exceptional cases are accompanied by explicit notice on the framework's official communication channels.
 -->
 
 Angular는 여러 패키지, 하위 프로젝트, 도구의 모음입니다.

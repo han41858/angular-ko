@@ -405,7 +405,6 @@ To combine contributions, pass a reducer to `createMetadataKey()`. A reducer des
 
 ```ts
 import {createMetadataKey, MetadataReducer, form, metadata} from '@angular/forms/signals';
-import {model} from '@angular/core';
 
 const HELP = createMetadataKey<string, string[]>(MetadataReducer.list());
 
@@ -445,7 +444,6 @@ form(model, (path) => {
 
 ```ts
 import {createMetadataKey, MetadataReducer, form, metadata} from '@angular/forms/signals';
-import {model} from '@angular/core';
 
 const HELP = createMetadataKey<string, string[]>(MetadataReducer.list());
 
@@ -494,8 +492,8 @@ Angular는 6가지 리듀서를 [`MetadataReducer`](api/forms/signals/MetadataRe
 | 리듀서         | 누적 타입             | 어떤 동작을 하는지                                              | 초기값      |
 | -------------- | --------------------- | --------------------------------------------------------------- | ----------- |
 | `list<T>()`    | `T[]`                 | `T \| undefined` 를 받아서 `undefined` 값이 아닌 값을 합칩니다. | `[]`        |
-| `or()`         | `boolean`             | 어느 메타데이터 제공값이 `true`면 `true`를 반환합니다.              | `false`     |
-| `and()`        | `boolean`             | 모든 메타데이터 제공값이 `true`면 `true`를 반환합니다.                | `true`      |
+| `or()`         | `boolean`             | 어느 메타데이터 제공값이 `true`면 `true`를 반환합니다.          | `false`     |
+| `and()`        | `boolean`             | 모든 메타데이터 제공값이 `true`면 `true`를 반환합니다.          | `true`      |
 | `min()`        | `number \| undefined` | 가장 작은 값을 유지합니다.                                      | `undefined` |
 | `max()`        | `number \| undefined` | 가장 큰 값을 유지합니다.                                        | `undefined` |
 | `override()`   | `T \| undefined`      | 마지막 값이 남습니다. (기본 동작)                               | `undefined` |

@@ -427,7 +427,7 @@ orderForm = form(this.orderModel, (schemaPath) => {
 <!--
 The `hidden()` rule configures a field's hidden state. However, this only sets a programmatic state. **You control whether the field appears in the UI**.
 
-IMPORTANT: Unlike `disabled` and `readonly`, there is no native DOM property for `hidden` state. The `[formField]` directive does not apply a `hidden` attribute to elements. You must use `@if` or CSS in your template to conditionally render fields based on the `hidden()` state.
+IMPORTANT: Unlike `disabled` and `readonly`, there is no native DOM property for `hidden` state. The `[formField]` directive does not apply a `hidden` attribute to elements. You must use `@if` in your template to remove fields from the DOM based on the `hidden()` state.
 
 NOTE: Like disabled fields, hidden fields also skip validation. See the [Validation guide](guide/forms/signals/validation) for details.
 -->
@@ -438,7 +438,7 @@ NOTE: Like disabled fields, hidden fields also skip validation. See the [Validat
 
 중요: `disabled`, `readonly`와는 다르게, `hidden` 상태는 표준 DOM 프로퍼티로 존재하지 않습니다.
 `[formField]` 디렉티브는 엘리먼트에 `hidden` 어트리뷰트를 적용하지 않습니다.
-`hidden()` 상태에 따라 폼 필드를 조건부로 화면에 표시하려면 `@if`나 CSS를 사용해야 합니다.
+`hidden()` 상태에 따라 폼 필드를 DOM에서 제거하려면 템플릿에서 `@if`를 사용해야 합니다.
 
 참고: `disabled` 필드와 비슷하게 `hidden` 필드도 유효성 검사에 영향을 주지 않습니다.
 자세한 내용은 [유효성 검사](guide/forms/signals/validation) 문서를 참고하세요.

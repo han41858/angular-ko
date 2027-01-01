@@ -29,7 +29,7 @@ The `@angular/core/rxjs-interop` package offers two APIs related to component an
 <!--
 The `outputFromObservable` lets you create a component or directive output that emits based on an RxJS observable:
 
-```ts {highlight:[9]}
+```ts {highlight:[10]}
 import {Directive} from '@angular/core';
 import {outputFromObservable} from '@angular/core/rxjs-interop';
 import {Observable} from 'rxjs';
@@ -52,7 +52,7 @@ HELPFUL: Consider using `output()` directly if you can emit values imperatively.
 
 `outputFromObservable`을 사용하면 RxJS 옵저버블을 기반으로 값을 방출하는 컴포넌트 또는 디렉티브 출력을 생성할 수 있습니다:
 
-```ts {highlight:[9]}
+```ts {highlight:[10]}
 import {Directive} from '@angular/core';
 import {outputFromObservable} from '@angular/core/rxjs-interop';
 import {Observable} from 'rxjs';
@@ -87,7 +87,7 @@ Angular 컴파일러는 `outputFromObservable` 함수를 특별하게 처리합�
 <!--
 The `outputToObservable` function lets you create an RxJS observable from a component output.
 
-```ts {highlight:[11]}
+```ts {highlight:[12]}
 import {outputToObservable} from '@angular/core/rxjs-interop';
 import {Component, output} from '@angular/core';
 
@@ -109,7 +109,7 @@ HELPFUL: Consider using the `subscribe` method on `OutputRef` directly if it mee
 
 `outputToObservable` 함수를 사용하면 컴포넌트 출력으로 RxJS 옵저버블을 생성할 수 있습니다.
 
-```ts {highlight:[11]}
+```ts {highlight:[12]}
 import {outputToObservable} from '@angular/core/rxjs-interop';
 import {Component, output} from '@angular/core';
 

@@ -123,9 +123,9 @@ Each must complete before errors are set.
 
 검증 함수는 동기 또는 비동기 방식으로 동작할 수 있습니다.
 
-| 검증 함수 종류   | 설명                                                                                                                                                                                              |
-| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 동기 검증 함수   | 컨트롤 인스턴스를 인자로 받고, 유효성 검사 오류 모음 또는 `null`을 즉시 반환하는 동기 함수입니다. `FormControl` 인스턴스를 생성할 때 두 번째 인자로 전달합니다.                                   |
+| 검증 함수 종류   | 설명                                                                                                                                                                                            |
+| :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 동기 검증 함수   | 컨트롤 인스턴스를 인자로 받고, 유효성 검사 오류 모음 또는 `null`을 즉시 반환하는 동기 함수입니다. `FormControl` 인스턴스를 생성할 때 두 번째 인자로 전달합니다.                                 |
 | 비동기 검증 함수 | 컨트롤 인스턴스를 인자로 받고, 이후 유효성 검사 오류 모음 또는 `null`을 전달하는 Promise나 옵저버블을 반환하는 비동기 함수입니다. `FormControl` 인스턴스를 생성할 때 세 번째 인자로 전달합니다. |
 
 성능을 고려해서 Angular는 모든 동기 검증 함수를 통과한 경우에만 비동기 검증 함수를 실행합니다.
@@ -217,7 +217,7 @@ Elsewhere it could reject "alice" or any name that the configuring regular expre
 
 The `forbiddenNameValidator` factory returns the configured validator function.
 That function takes an Angular control object and returns _either_ null if the control value is valid _or_ a validation error object.
-The validation error object typically has a property whose name is the validation key, `'forbiddenName'`, and whose value is an arbitrary dictionary of values that you could insert into an error message, `{name}`.
+The validation error object typically has a property whose name is the validation key, `'forbiddenName'`, and whose value is an arbitrary dictionary of values that you could insert into an error message, `{value}`.
 
 Custom async validators are similar to sync validators, but they must instead return a Promise or observable that later emits null or a validation error object.
 In the case of an observable, the observable must complete, at which point the form uses the last value emitted for validation.
@@ -237,7 +237,7 @@ In the case of an observable, the observable must complete, at which point the f
 
 `forbiddenNameValidator` 팩토리는 설정이 반영된 검증 함수를 반환합니다.
 이 검증 함수는 Angular 컨트롤 객체를 받고, 컨트롤 값이 유효하면 null을, 유효하지 않으면 유효성 검사 오류 객체를 반환합니다.
-일반적으로 오류 객체의 프로퍼티 이름은 `'forbiddenName'` 같은 유효성 검사 키이며, 값은 오류 메시지에 활용할 수 있는 `{name}` 같은 임의의 값 모음입니다.
+일반적으로 오류 객체의 프로퍼티 이름은 `'forbiddenName'` 같은 유효성 검사 키이며, 값은 오류 메시지에 활용할 수 있는 `{value}` 같은 임의의 값 모음입니다.
 
 커스텀 비동기 검증 함수도 동기 검증 함수와 비슷하지만, null이나 유효성 검사 오류 객체를 나중에 전달하는 Promise 또는 옵저버블을 반환해야 합니다.
 옵저버블을 반환하는 경우에는 반드시 완료되어야 하며, 폼은 완료 시점에 마지막으로 전달된 값을 유효성 검사 결과로 사용합니다.

@@ -757,7 +757,7 @@ To respond to this event, take the following steps.
 
 <docs-workflow>
 
-<docs-step title="Listen to ngOnSubmit">
+<docs-step title="Listen to ngSubmit">
 Bind the form's [`ngSubmit`](api/forms/NgForm#ngSubmit) event property to the actor-form component's `onSubmit()` method.
 
 <docs-code header="actor-form.component.html (ngSubmit)" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" region="ngSubmit"/>
@@ -793,7 +793,7 @@ The `FormsModule` did this automatically when you defined a template reference v
 
 <a id="listen-to-ngonsubmit"></a>
 
-<docs-step title="ngOnSubmit 감지하기">
+<docs-step title="ngSubmit 감지하기">
 폼의 [`ngSubmit`](api/forms/NgForm#ngSubmit) 이벤트 프로퍼티를 배우 폼 컴포넌트의 `onSubmit()` 메서드에 바인딩합니다.
 
 <docs-code header="actor-form.component.html (ngSubmit)" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" region="ngSubmit"/>

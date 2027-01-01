@@ -78,8 +78,8 @@ use_repo(node, "nodejs_windows_amd64")
 pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm")
 pnpm.pnpm(
     name = "pnpm",
-    pnpm_version = "12.29.0",
-    pnpm_version_integrity = "sha512-3q6a4pKKUXx0tiL0aCmoYSZcAk2KJvCQDVUaiU8CaVG4w6i/oJzM2hUtNUra4p/eozZn9nrWsZwHlFClI5oocQ==",
+    pnpm_version = "12.31.0",
+    pnpm_version_integrity = "sha512-kM3+6MZe+YIIFSUmk7DKFNFrsVKD+1cp2Cs33DPEb2mg3CU5wMyop/c3paHiCjUdYwYRzggJUE+CTap+NvS50A==",
 )
 use_repo(pnpm, "pnpm")
 
@@ -172,8 +172,8 @@ cldr_xml_data(
     },
 )
 
-bazel_dep(name = "rules_rust", version = "0.75.0")
-bazel_dep(name = "rules_rust_wasm_bindgen", version = "0.75.0")
+bazel_dep(name = "rules_rust", version = "0.76.2")
+bazel_dep(name = "rules_rust_wasm_bindgen", version = "0.76.2")
 
 rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
 rust.toolchain(
