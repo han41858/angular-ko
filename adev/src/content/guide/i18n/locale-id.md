@@ -39,7 +39,11 @@ For the examples in this guide, use the following languages and locales.
 | French   | Canada                   | `fr-CA`           |
 | French   | France                   | `fr-FR`           |
 
-The [Angular repository][GithubAngularAngularTreeMasterPackagesCommonLocales] includes common locales.
+A locale ID doesn't always match a locale data filename in `@angular/common/locales`.
+When no region-specific data file exists, Angular falls back to the base language data—for example, `fr-FR` uses `fr`, while Canadian French uses its own region-specific `fr-CA` data.
+
+To see the available locale data files, check `node_modules/@angular/common/locales`.
+If you need to load global locale data manually, see [Import global variants of the locale data](guide/i18n/import-global-variants).
 
 <docs-callout>
 For a list of language codes, see [ISO 639-2](https://www.loc.gov/standards/iso639-2).
@@ -78,7 +82,11 @@ Angular는 유니코드 _지역 식별자_(유니코드 지역 ID)를 사용해 
 | 프랑스어 | 캐나다 | `fr-CA`          |
 | 프랑스어 | 프랑스 | `fr-FR`          |
 
-[Angular 저장소][GithubAngularAngularTreeMasterPackagesCommonLocales]에는 일반적으로 사용하는 지역이 포함되어 있습니다.
+지역 ID가 항상 `@angular/common/locales`의 지역 데이터 파일 이름과 일치하는 것은 아닙니다.
+특정 지역에 해당하는 데이터 파일이 없으면 Angular는 기본 언어 데이터를 사용합니다. 예를 들어 `fr-FR`은 `fr`을 사용하지만 캐나다 프랑스어는 해당 지역의 `fr-CA` 데이터를 사용합니다.
+
+사용 가능한 지역 데이터 파일은 `node_modules/@angular/common/locales`에서 확인하세요.
+전역 지역 데이터를 수동으로 로드해야 한다면 [지역 데이터의 전역 변형 가져오기](guide/i18n/import-global-variants)를 참고하세요.
 
 <docs-callout>
 언어 코드 목록은 [ISO 639-2](https://www.loc.gov/standards/iso639-2)를 참고하세요.
@@ -189,7 +197,6 @@ export const locale = (typeof $localize !== 'undefined' && $localize.locale) || 
 </docs-pill-row>
 
 [GuideWorkspaceConfig]: reference/configs/workspace-config 'Angular workspace configuration | Angular'
-[GithubAngularAngularTreeMasterPackagesCommonLocales]: https://github.com/angular/angular/tree/main/packages/common/locales 'angular/packages/common/locales | angular/angular | GitHub'
 [RfcEditorInfoBcp47]: https://www.rfc-editor.org/info/bcp47 'BCP 47 | RFC Editor'
 [UnicodeCldrDevelopmentCoreSpecification]: https://cldr.unicode.org/index/cldr-spec 'Core Specification | Unicode CLDR Project'
 [UnicodeCldrDevelopmentCoreSpecificationLocaleID]: https://cldr.unicode.org/index/cldr-spec/picking-the-right-language-code 'Unicode Language and Locale Identifiers - Core Specification | Unicode CLDR Project'
@@ -200,7 +207,6 @@ export const locale = (typeof $localize !== 'undefined' && $localize.locale) || 
 </docs-pill-row>
 
 [GuideWorkspaceConfig]: reference/configs/workspace-config 'Angular 작업 공간 설정 | Angular'
-[GithubAngularAngularTreeMasterPackagesCommonLocales]: https://github.com/angular/angular/tree/main/packages/common/locales 'angular/packages/common/locales | angular/angular | GitHub'
 [RfcEditorInfoBcp47]: https://www.rfc-editor.org/info/bcp47 'BCP 47 | RFC Editor'
 [UnicodeCldrDevelopmentCoreSpecification]: https://cldr.unicode.org/index/cldr-spec '핵심 명세 | Unicode CLDR Project'
 [UnicodeCldrDevelopmentCoreSpecificationLocaleID]: https://cldr.unicode.org/index/cldr-spec/picking-the-right-language-code '유니코드 언어 및 지역 식별자 - 핵심 명세 | Unicode CLDR Project'

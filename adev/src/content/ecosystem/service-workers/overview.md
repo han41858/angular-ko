@@ -7,7 +7,7 @@
 # Angular 서비스 워커 개요
 
 <!--
-IMPORTANT: The Angular Service Worker is a basic caching utility for simple offline support with a limited featureset. We will not be accepting any new features other than security fixes. For more advanced caching and offline capabilities, we recommend exploring native browser APIs directly.
+IMPORTANT: The Angular Service Worker is a basic caching utility for simple offline support with a limited featureset. We will not be accepting any new features or bug fixes other than security fixes. For more advanced caching and offline capabilities, we recommend exploring native browser APIs directly.
 
 Service workers augment the traditional web deployment model and empower applications to deliver a user experience with the reliability and performance on par with code that is written to run on your operating system and hardware.
 Adding a service worker to an Angular application is one of the steps for turning an application into a [Progressive Web App](https://web.dev/progressive-web-apps/) (also known as a PWA).
@@ -29,7 +29,7 @@ Using a service worker to reduce dependency on the network can significantly imp
 -->
 
 중요: Angular 서비스 워커는 간단한 오프라인 지원을 위한 기본 캐싱 유틸리티이며, 제한된 기능을 제공합니다.
-보안 수정 외에 새로운 기능은 추가하지 않습니다.
+보안 수정 외에는 새로운 기능을 추가하거나 버그를 수정하지 않습니다.
 더 고급 캐싱 및 오프라인 기능이 필요하다면 브라우저의 기본 API를 직접 살펴보는 것을 권장합니다.
 
 서비스 워커는 기존 웹 배포 모델을 보완하며, 애플리케이션이 운영체제와 하드웨어에서 직접 실행되도록 작성된 코드에 견줄 만한 안정성과 성능으로 사용자 경험을 제공할 수 있게 합니다.

@@ -679,7 +679,7 @@ import {
   twoWayBinding,
   inject,
 } from '@angular/core';
-import {FocusTrap} from '@angular/cdk/a11y';
+import {CdkTrapFocus} from '@angular/cdk/a11y';
 import {ThemeDirective} from '../theme.directive';
 
 @Component({
@@ -700,7 +700,7 @@ export class Host {
         }),
       ],
       directives: [
-        FocusTrap,
+        CdkTrapFocus,
         {type: ThemeDirective, bindings: [inputBinding('theme', () => 'warning')]},
       ],
     });
@@ -708,7 +708,7 @@ export class Host {
 }
 ```
 
-In the example above, the dynamic **AppWarning** is created with its `canClose` input bound to a reactive signal, a two-way binding on its `isExpanded` state, and an output listener for `close`. The `FocusTrap` and `ThemeDirective` are attached to the host element via `directives`.
+In the example above, the dynamic **AppWarning** is created with its `canClose` input bound to a reactive signal, a two-way binding on its `isExpanded` state, and an output listener for `close`. The `CdkTrapFocus` and `ThemeDirective` are attached to the host element via `directives`.
 -->
 
 `ViewContainerRef.createComponent`는 컴포넌트를 생성하면서 호스트 뷰와 호스트 엘리먼트를 컨테이너의 뷰 계층 내 지정된 위치에 자동으로 삽입합니다.
@@ -747,7 +747,7 @@ import {
   twoWayBinding,
   inject,
 } from '@angular/core';
-import {FocusTrap} from '@angular/cdk/a11y';
+import {CdkTrapFocus} from '@angular/cdk/a11y';
 import {ThemeDirective} from '../theme.directive';
 
 @Component({
@@ -768,7 +768,7 @@ export class Host {
         }),
       ],
       directives: [
-        FocusTrap,
+        CdkTrapFocus,
         {type: ThemeDirective, bindings: [inputBinding('theme', () => 'warning')]},
       ],
     });
@@ -777,7 +777,7 @@ export class Host {
 ```
 
 위 예제에서 동적으로 생성되는 **AppWarning**은 `canClose` 입력값이 반응형 시그널과 바인딩되며, `isExpanded` 상태는 양방향으로 바인딩되고, `close` 출력값의 리스너도 연결합니다.
-그리고 `FocusTrap`과 `ThemeDirective`는 `directives`에 지정되어 호스트 엘리먼트에 등록되었습니다.
+그리고 `CdkTrapFocus`과 `ThemeDirective`는 `directives`에 지정되어 호스트 엘리먼트에 등록되었습니다.
 
 <!--
 ### Popup attached to `document.body` with `createComponent` + `hostElement`

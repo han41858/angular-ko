@@ -230,34 +230,90 @@ it('should display a different test title', async () => {
 ### 입력 프로퍼티에 시그널 바인딩하기
 
 <!--
-To reflect changes to inputs and listen to outputs you can dynamically bind signals to inputs and functions to outputs.
+To reflect changes to inputs and listen to outputs, you can dynamically bind signals to inputs and functions to outputs. For example, test a component whose button displays an input value and emits a new value when clicked.
 
 ```ts
-import {inputBinding, outputBinding} from '@angular/core';
+import {Component, input, inputBinding, output, outputBinding, signal} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
 
-const fixture = TestBed.createComponent(ValueDisplay, {
-  bindings: [
-    inputBinding('value', value),
-    outputBinding('valueChange', () =>  (/* ... */) ),
-  ],
+@Component({
+  template: '<button (click)="valueChange.emit(value() + 1)">{{ value() }}</button>',
+})
+class ValueDisplay {
+  value = input.required<number>();
+  valueChange = output<number>();
+}
+
+it('binds an input signal and listens for an output', async () => {
+  const value = signal(1);
+  let emittedValue: number | undefined;
+  const fixture = TestBed.createComponent(ValueDisplay, {
+    bindings: [
+      inputBinding('value', value),
+      outputBinding<number>('valueChange', (next) => {
+        emittedValue = next;
+      }),
+    ],
+  });
+  await fixture.whenStable();
+
+  const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+  expect(button.textContent).toBe('1');
+
+  value.set(2);
+  await fixture.whenStable();
+  expect(button.textContent).toBe('2');
+
+  button.click();
+  expect(emittedValue).toBe(3);
 });
 ```
+
+When the test changes the signal, Angular updates the bound input. Clicking the button emits the output value, which is captured by the callback supplied to `outputBinding`.
 -->
 
 입력값의 변경을 반영하고 출력 이벤트를 감지하려면 입력 프로퍼티에는 시그널을, 출력 프로퍼티에는 함수를 동적으로 바인딩할 수 있습니다.
+예를 들어 버튼이 입력값을 표시하고 클릭하면 새로운 값을 방출하는 컴포넌트를 테스트해 보겠습니다.
 
 ```ts
-import {inputBinding, outputBinding} from '@angular/core';
+import {Component, input, inputBinding, output, outputBinding, signal} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
 
-const fixture = TestBed.createComponent(ValueDisplay, {
-  bindings: [
-    inputBinding('value', value),
-    outputBinding('valueChange', () =>  (/* ... */) ),
-  ],
+@Component({
+  template: '<button (click)="valueChange.emit(value() + 1)">{{ value() }}</button>',
+})
+class ValueDisplay {
+  value = input.required<number>();
+  valueChange = output<number>();
+}
+
+it('binds an input signal and listens for an output', async () => {
+  const value = signal(1);
+  let emittedValue: number | undefined;
+  const fixture = TestBed.createComponent(ValueDisplay, {
+    bindings: [
+      inputBinding('value', value),
+      outputBinding<number>('valueChange', (next) => {
+        emittedValue = next;
+      }),
+    ],
+  });
+  await fixture.whenStable();
+
+  const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+  expect(button.textContent).toBe('1');
+
+  value.set(2);
+  await fixture.whenStable();
+  expect(button.textContent).toBe('2');
+
+  button.click();
+  expect(emittedValue).toBe(3);
 });
 ```
+
+테스트에서 시그널을 변경하면 Angular가 바인딩된 입력값을 갱신합니다.
+버튼을 클릭하면 출력값을 방출하고 `outputBinding`에 전달한 콜백이 그 값을 받습니다.
 
 <!--
 ### Change an input value with `dispatchEvent()`

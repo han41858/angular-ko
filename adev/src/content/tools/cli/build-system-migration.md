@@ -372,7 +372,7 @@ SSR을 새로 도입하는 애플리케이션이라면 [Angular SSR 가이드](g
 Once you have updated the application configuration, builds can be performed using `ng build` as was previously done.
 Depending on the choice of builder migration, some of the command line options may be different.
 If the build command is contained in any `npm` or other scripts, ensure they are reviewed and updated.
-For applications that have migrated to the `application` builder and that use SSR and/or prererending, you also may be able to remove extra `ng run` commands from scripts now that `ng build` has integrated SSR support.
+For applications that have migrated to the `application` builder and that use SSR and/or prerendering, you also may be able to remove extra `ng run` commands from scripts now that `ng build` has integrated SSR support.
 
 ```shell
 

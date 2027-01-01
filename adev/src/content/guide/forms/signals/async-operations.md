@@ -265,7 +265,7 @@ request: ({value}) => ({
   url: '/api/validate',
   method: 'POST',
   body: {username: value()},
-}) // prettier-ignore
+}); // prettier-ignore
 ```
 -->
 
@@ -323,7 +323,7 @@ request: ({value}) => ({
   url: '/api/validate',
   method: 'POST',
   body: {username: value()},
-}) // prettier-ignore
+}); // prettier-ignore
 ```
 
 <!--
@@ -345,7 +345,7 @@ onSuccess: (response: { valid: boolean; message?: string }) => {
     kind: 'invalid',
     message: response.message || 'Validation failed',
   };
-} // prettier-ignore
+}; // prettier-ignore
 ```
 
 Return multiple errors when needed:
@@ -366,7 +366,7 @@ onSuccess: (response: { usernameTaken: boolean; profanity: boolean }) => {
     });
   }
   return errors.length > 0 ? errors : undefined;
-} // prettier-ignore
+}; // prettier-ignore
 ```
 
 The type for `onSuccess` can be specified either directly in the parameter, or with the `parse` property of `validateHttp`'s `options`.
@@ -395,7 +395,7 @@ onError: (error) => {
     kind: 'serverError',
     message: 'Could not verify. Please try again later.',
   };
-} // prettier-ignore
+}; // prettier-ignore
 ```
 -->
 
@@ -409,7 +409,7 @@ onSuccess: (response: { valid: boolean; message?: string }) => {
     kind: 'invalid',
     message: response.message || 'Validation failed',
   };
-} // prettier-ignore
+}; // prettier-ignore
 ```
 
 오류는 여러 개를 한 번에 반환할 수도 있습니다:
@@ -430,7 +430,7 @@ onSuccess: (response: { usernameTaken: boolean; profanity: boolean }) => {
     });
   }
   return errors.length > 0 ? errors : undefined;
-} // prettier-ignore
+}; // prettier-ignore
 ```
 
 `onSuccess` 함수의 타입은 인자에서 바로 지정하거나 `validateHttp`의 `options`으로 `parse` 프로퍼티를 활용하면 됩니다.
@@ -459,7 +459,7 @@ onError: (error) => {
     kind: 'serverError',
     message: 'Could not verify. Please try again later.',
   };
-} // prettier-ignore
+}; // prettier-ignore
 ```
 
 <!--
@@ -1430,7 +1430,6 @@ Async validation only runs after synchronous validation passes. This prevents un
 
 ```ts
 import {form, required, minLength, validateHttp} from '@angular/forms/signals';
-import {model} from '@angular/core';
 
 form(model, (schemaPath) => {
   // 1. These synchronous validation rules run first
@@ -1463,7 +1462,6 @@ This execution order improves performance by reducing server load and catching f
 
 ```ts
 import {form, required, minLength, validateHttp} from '@angular/forms/signals';
-import {model} from '@angular/core';
 
 form(model, (schemaPath) => {
   // 1. 동기 유효성 검사 규칙이 먼저 실행됩니다.
@@ -1527,7 +1525,6 @@ Always validate format before making async requests. This catches errors instant
 
 ```ts
 import {form, required, email, validateHttp} from '@angular/forms/signals';
-import {model} from '@angular/core';
 
 form(model, (schemaPath) => {
   // Validate format first
@@ -1558,7 +1555,6 @@ form(model, (schemaPath) => {
 
 ```ts
 import {form, required, email, validateHttp} from '@angular/forms/signals';
-import {model} from '@angular/core';
 
 form(model, (schemaPath) => {
   // 형식을 먼저 검사합니다.

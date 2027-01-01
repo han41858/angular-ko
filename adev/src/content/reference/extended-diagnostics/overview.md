@@ -50,6 +50,7 @@ Currently, Angular supports the following extended diagnostics:
 | `NG8116` | [`missingStructuralDirective`](extended-diagnostics/NG8116)           |
 | `NG8117` | [`uninvokedFunctionInTextInterpolation`](extended-diagnostics/NG8117) |
 | `NG8119` | [`numericCssPropertyRequiresUnit`](extended-diagnostics/NG8119)       |
+| `NG8011` | [`controlFlowPreventingContentProjection`](errors/NG8011)             |
 | `NG8021` | [`deferTriggerMisconfiguration`](extended-diagnostics/NG8021)         |
 -->
 
@@ -72,6 +73,7 @@ Currently, Angular supports the following extended diagnostics:
 | `NG8116` | [`missingStructuralDirective`](extended-diagnostics/NG8116)           |
 | `NG8117` | [`uninvokedFunctionInTextInterpolation`](extended-diagnostics/NG8117) |
 | `NG8119` | [`numericCssPropertyRequiresUnit`](extended-diagnostics/NG8119)       |
+| `NG8011` | [`controlFlowPreventingContentProjection`](errors/NG8011)             |
 | `NG8021` | [`deferTriggerMisconfiguration`](extended-diagnostics/NG8021)         |
 
 <!--
@@ -91,11 +93,11 @@ Each diagnostic can be configured as either:
 각 진단을 다음 중 하나로 설정할 수 있습니다.
 
 <!--
-| Error category | Effect                                                                                                                                                                   |
-| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `warning`      | Default - The compiler emits the diagnostic as a warning but does not block compilation. The compiler will still exist with status code 0, even if warnings are emitted. |
-| `error`        | The compiler emits the diagnostic as an error and fails the compilation. The compiler will exit with a non-zero status code if one or more errors are emitted.           |
-| `suppress`     | The compiler does _not_ emit the diagnostic at all.                                                                                                                      |
+| Error category | Effect                                                                                                                                                                  |
+| :------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `warning`      | Default - The compiler emits the diagnostic as a warning but does not block compilation. The compiler will still exit with status code 0, even if warnings are emitted. |
+| `error`        | The compiler emits the diagnostic as an error and fails the compilation. The compiler will exit with a non-zero status code if one or more errors are emitted.          |
+| `suppress`     | The compiler does _not_ emit the diagnostic at all.                                                                                                                     |
 -->
 
 | 오류 범주  | 효과                                                                                                                           |

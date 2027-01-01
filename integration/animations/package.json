@@ -11,7 +11,7 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/cdk": "22.3.5",
+    "@angular/cdk": "22.3.6",
     "@angular/common": "link:./in-existing-linked-by-bazel",
     "@angular/compiler": "link:./in-existing-linked-by-bazel",
     "@angular/core": "link:./in-existing-linked-by-bazel",
@@ -38,5 +38,5 @@
     "ts-node": "^10.9.1",
     "typescript": "6.0.3"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.31.0"
 }

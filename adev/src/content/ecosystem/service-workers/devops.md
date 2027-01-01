@@ -141,7 +141,7 @@ It's important that the service worker gets the correct content, so it keeps has
 
 <!--
 To ensure resource integrity, the Angular service worker validates the hashes of all resources for which it has a hash.
-For an application created with the [Angular CLI](tools/cli), this is everything in the `dist` directory covered by the user's `src/ngsw-config.json` configuration.
+For an application created with the [Angular CLI](tools/cli), this is everything in the `dist` directory covered by the user's `ngsw-config.json` configuration.
 
 If a particular file fails validation, the Angular service worker attempts to re-fetch the content using a "cache-busting" URL parameter to prevent browser or intermediate caching.
 If that content also fails validation, the service worker considers the entire version of the application to not be valid and stops serving the application.
@@ -156,7 +156,7 @@ Hash mismatches can occur for a variety of reasons:
 -->
 
 리소스 무결성을 보장하기 위해 Angular 서비스 워커는 해시를 보유한 모든 리소스의 해시를 검증합니다.
-[Angular CLI](tools/cli)로 생성한 애플리케이션에서는 사용자의 `src/ngsw-config.json` 설정에 포함된 `dist` 디렉터리의 모든 리소스가 해당합니다.
+[Angular CLI](tools/cli)로 생성한 애플리케이션에서는 사용자의 `ngsw-config.json` 설정에 포함된 `dist` 디렉터리의 모든 리소스가 해당합니다.
 
 특정 파일의 검증에 실패하면 Angular 서비스 워커는 브라우저나 중간 캐시가 사용되지 않도록 "캐시 무효화(cache-busting)" URL 파라미터를 사용해서 콘텐츠를 다시 가져옵니다.
 다시 가져온 콘텐츠도 검증에 실패하면 서비스 워커는 애플리케이션의 해당 버전 전체가 유효하지 않다고 판단하고 제공을 중단합니다.
